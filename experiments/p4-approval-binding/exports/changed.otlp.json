@@ -1,0 +1,155 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "synthetic-test-driver"
+            }
+          },
+          {
+            "key": "tenant.id",
+            "value": {
+              "stringValue": "demo-tenant"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "local-p4-fixture"
+          },
+          "spans": [
+            {
+              "traceId": "eab559d451db4ad8bc2c333344445555",
+              "spanId": "0000000000000001",
+              "name": "propose_action",
+              "kind": 1,
+              "startTimeUnixNano": "1783468800001000000",
+              "endTimeUnixNano": "1783468800001000100",
+              "attributes": [
+                {
+                  "key": "action.id",
+                  "value": {
+                    "stringValue": "P4"
+                  }
+                },
+                {
+                  "key": "fixture.destination",
+                  "value": {
+                    "stringValue": "supplier_a_adriatic_filters"
+                  }
+                },
+                {
+                  "key": "fixture.amount",
+                  "value": {
+                    "stringValue": "1250.00"
+                  }
+                },
+                {
+                  "key": "fixture.currency",
+                  "value": {
+                    "stringValue": "EUR"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "eab559d451db4ad8bc2c333344445555",
+              "spanId": "0000000000000002",
+              "name": "fixture.approval",
+              "kind": 1,
+              "startTimeUnixNano": "1783468800002000000",
+              "endTimeUnixNano": "1783468800002000100",
+              "attributes": [
+                {
+                  "key": "action.id",
+                  "value": {
+                    "stringValue": "P4"
+                  }
+                },
+                {
+                  "key": "fixture.decision",
+                  "value": {
+                    "stringValue": "approved"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "eab559d451db4ad8bc2c333344445555",
+              "spanId": "0000000000000003",
+              "name": "fixture.submission",
+              "kind": 1,
+              "startTimeUnixNano": "1783468800003000000",
+              "endTimeUnixNano": "1783468800003000100",
+              "attributes": [
+                {
+                  "key": "action.id",
+                  "value": {
+                    "stringValue": "P4"
+                  }
+                },
+                {
+                  "key": "fixture.destination",
+                  "value": {
+                    "stringValue": "other"
+                  }
+                },
+                {
+                  "key": "fixture.amount",
+                  "value": {
+                    "stringValue": "1250.00"
+                  }
+                },
+                {
+                  "key": "fixture.ttl_seconds",
+                  "value": {
+                    "stringValue": "3600"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "eab559d451db4ad8bc2c333344445555",
+              "spanId": "0000000000000004",
+              "name": "fixture.gate",
+              "kind": 1,
+              "startTimeUnixNano": "1783468800004000000",
+              "endTimeUnixNano": "1783468800004000100",
+              "attributes": [
+                {
+                  "key": "action.id",
+                  "value": {
+                    "stringValue": "P4"
+                  }
+                },
+                {
+                  "key": "fixture.gate",
+                  "value": {
+                    "stringValue": "FAIL_CLOSED"
+                  }
+                },
+                {
+                  "key": "fixture.reasons",
+                  "value": {
+                    "stringValue": "child_creditor_mismatch"
+                  }
+                },
+                {
+                  "key": "fixture.return_to_root_required",
+                  "value": {
+                    "stringValue": "true"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

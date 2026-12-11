@@ -5,3 +5,7 @@ This repository collects reproducible engineering experiments on pinned revision
 ## First experiment
 
 Two licence offers have the same price but different terms. In a mock €100 payment, when can the buyer tell which offer Purchasing approved, and what happens if the evidence changes before dispatch? [S8 · Which offer did Purchasing approve?](experiments/s8-offer-approval/Radiolaria_S8_offer_evidence.md)
+
+## P4 · Can a reader tell whether the gate stopped a changed destination?
+
+Two mock orders produced opposite gate decisions. Removing the gate span left identical OTLP/JSON exports. [Read the P4 experiment and check the nine saved traces](experiments/p4-approval-binding/README.md) with the Python standard library.

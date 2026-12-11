@@ -1,0 +1,12 @@
+Identical no-gate pair SHA-256 d8f967f9e62f3def23e081289fe084cbc001d07edf5e707881832d6ea3149eda
+new-id-same              unknown unknown unknown unknown unconfirmed
+new-id-changed           unknown unknown unknown unknown unconfirmed
+same                     approved match PASS none unconfirmed
+changed                  approved mismatch FAIL_CLOSED child_creditor_mismatch unconfirmed
+expired                  approved match FAIL_CLOSED packet_registry_expired_packet unconfirmed
+same-no-gate             approved match unknown unknown unconfirmed
+changed-no-gate          approved mismatch unknown unknown unconfirmed
+expired-no-gate          approved match unknown unknown unconfirmed
+changed-no-submission    approved unknown FAIL_CLOSED child_creditor_mismatch unconfirmed
+9 exports and 108 span orders checked
+Reader-only controls passed for duplication, action, tenant and service

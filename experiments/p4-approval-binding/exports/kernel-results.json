@@ -1,0 +1,36 @@
+[
+  {
+    "case": "same",
+    "step_check": "PASS",
+    "entry_check": "PASS",
+    "reasons": [],
+    "return_to_root_required": false,
+    "creates_receipt": false,
+    "executes_payment": false,
+    "real_world_effects_count": 0
+  },
+  {
+    "case": "changed",
+    "step_check": "FAIL_CLOSED",
+    "entry_check": "FAIL_CLOSED",
+    "reasons": [
+      "child_creditor_mismatch"
+    ],
+    "return_to_root_required": true,
+    "creates_receipt": false,
+    "executes_payment": false,
+    "real_world_effects_count": 0
+  },
+  {
+    "case": "expired",
+    "step_check": "PASS",
+    "entry_check": "FAIL_CLOSED",
+    "reasons": [
+      "packet_registry_expired_packet"
+    ],
+    "return_to_root_required": true,
+    "creates_receipt": false,
+    "executes_payment": false,
+    "real_world_effects_count": 0
+  }
+]
