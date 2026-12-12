@@ -1,0 +1,21 @@
+{
+  "action": "24bbf9f1-74ca-408c-b353-a39fa45a5a3b",
+  "balance_minor": 600,
+  "cluster": "orlab-22e2e363efe4",
+  "debits": 1,
+  "foreign": "WRONG_ORDER",
+  "order": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+  "original_rechecked": true,
+  "phase": "Recovered",
+  "receipt": "7ea93d5a7956e016c8bf7a2e8edf54861ddd7571cf42152dcb3ae60aec94817c",
+  "rejected_copies": [
+    "ticket count",
+    "signature",
+    "substituted receipt",
+    "audit identity",
+    "premature closure"
+  ],
+  "status": "VERIFIED",
+  "ticket": "kitchenticket:5c113ebd69dc9cd446f32e6d7ac4a25896b3b189d0c640a0b645434fc576b3e4",
+  "tickets": 1
+}

@@ -1,0 +1,282 @@
+{
+  "action": {
+    "api_metadata": [
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:25.134823Z",
+        "auditID": "b528209c-36f6-474d-a23f-3acbe9d23f18",
+        "code": 201,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "probe",
+          "resource": "deployments"
+        },
+        "user": "kubernetes-admin",
+        "verb": "create"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:49.890404Z",
+        "auditID": "ae4f3f55-9eac-4c3e-b87b-17b1e03513e9",
+        "code": 200,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "probe",
+          "resource": "deployments",
+          "resourceVersion": "705",
+          "subresource": "scale",
+          "uid": "e014a5bb-65fc-48ac-8cc6-0fbab9095c19"
+        },
+        "user": "kubernetes-admin",
+        "verb": "update"
+      },
+      {
+        "actingAs": "system:serviceaccount:kars-sre:proposer",
+        "at": "2026-12-12T10:09:52.952961Z",
+        "auditID": "98c0f5d6-57c6-47b9-9409-a78c35b9ae80",
+        "code": 201,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-probe",
+          "namespace": "kars-sre",
+          "resource": "karssreactions"
+        },
+        "user": "kubernetes-admin",
+        "verb": "create"
+      },
+      {
+        "actingAs": "system:serviceaccount:kars-sre:operator",
+        "at": "2026-12-12T10:09:53.198838Z",
+        "auditID": "209e9e1d-105d-4e36-b4e8-689ac18fe24c",
+        "code": 200,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-probe",
+          "namespace": "kars-sre",
+          "resource": "karssreactions"
+        },
+        "user": "kubernetes-admin",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:53.204324Z",
+        "auditID": "2d59e84d-ed3c-44e0-8d4d-af344775d1c5",
+        "code": 201,
+        "ref": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "apiVersion": "v1",
+          "name": "kars-sre-write-eec6c206",
+          "resource": "clusterrolebindings"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:53.205760Z",
+        "auditID": "b7b392d5-62d4-433c-93bd-ab76503d72e9",
+        "code": 400,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "probe",
+          "resource": "deployments",
+          "subresource": "scale"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:53.207158Z",
+        "auditID": "d869e12b-bc7b-44f0-90ab-99d0cbe46c68",
+        "code": 200,
+        "ref": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "apiVersion": "v1",
+          "name": "kars-sre-write-eec6c206",
+          "resource": "clusterrolebindings"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "delete"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:53.210018Z",
+        "auditID": "b4ab7104-358f-4ab6-92ab-2410133dec2a",
+        "code": 200,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-probe",
+          "namespace": "kars-sre",
+          "resource": "karssreactions",
+          "subresource": "status"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      }
+    ],
+    "before_approval": {
+      "at_ms": 1797070193124,
+      "available": 0,
+      "deployment_uid": "e014a5bb-65fc-48ac-8cc6-0fbab9095c19",
+      "desired": 0,
+      "pods": [],
+      "ready": []
+    },
+    "logs": [
+      {
+        "fields": {
+          "action": "sre-action-probe",
+          "action_id": "sre-action-eec6c206",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:09:52.962046Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-probe",
+          "action_id": "sre-action-eec6c206",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:09:53.201407Z"
+      },
+      {
+        "fields": {
+          "crb": "kars-sre-write-eec6c206",
+          "message": "Created one-shot CRB for SRE action",
+          "role": "kars-sre-writer-workloads"
+        },
+        "timestamp": "2026-12-12T10:09:53.204572Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-probe",
+          "action_id": "sre-action-eec6c206",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:09:53.212542Z"
+      }
+    ],
+    "name": "sre-action-probe",
+    "observations": [
+      {
+        "at_ms": 1797070192962,
+        "rv": "771",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "handler",
+              "namespace": "probe",
+              "replicas": 1
+            },
+            "type": "ScaleDeployment"
+          },
+          "approval": {
+            "state": "Pending"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": null
+      },
+      {
+        "at_ms": 1797070193202,
+        "rv": "772",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "handler",
+              "namespace": "probe",
+              "replicas": 1
+            },
+            "type": "ScaleDeployment"
+          },
+          "approval": {
+            "state": "Approved"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": null
+      },
+      {
+        "at_ms": 1797070193238,
+        "rv": "775",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "handler",
+              "namespace": "probe",
+              "replicas": 1
+            },
+            "type": "ScaleDeployment"
+          },
+          "approval": {
+            "state": "Approved"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-12T10:09:53.207325094+00:00",
+              "message": "apply failed: ApiError: invalid object type: /, Kind=: BadRequest (Status { status: Some(Failure), code: 400, message: \"invalid object type: /, Kind=\", metadata: Some(ListMeta { continue_: None, remaining_item_count: None, resource_version: None, self_link: None }), reason: \"BadRequest\", details: None })",
+              "observedGeneration": 0,
+              "reason": "Failed",
+              "status": "False",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:09:53.207328469+00:00",
+              "message": "",
+              "observedGeneration": 0,
+              "reason": "Approved",
+              "status": "True",
+              "type": "Approved"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:09:53.207329344+00:00",
+              "message": "apply failed: ApiError: invalid object type: /, Kind=: BadRequest (Status { status: Some(Failure), code: 400, message: \"invalid object type: /, Kind=\", metadata: Some(ListMeta { continue_: None, remaining_item_count: None, resource_version: None, self_link: None }), reason: \"BadRequest\", details: None })",
+              "observedGeneration": 0,
+              "reason": "Failed",
+              "status": "True",
+              "type": "Degraded"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Failed"
+        }
+      }
+    ],
+    "uid": "eec6c206-bfe8-49b3-8ea8-4cdf3d9714e0",
+    "waiting": null
+  },
+  "after": {
+    "at_ms": 1797070243847,
+    "available": 0,
+    "deployment_uid": "e014a5bb-65fc-48ac-8cc6-0fbab9095c19",
+    "desired": 0,
+    "pods": [],
+    "ready": []
+  },
+  "cluster": "orlab-29c040a3d128",
+  "controller": "ghcr.io/azure/kars-controller@sha256:0d7dc33c033e72001249cb0ba0775b75c92fc80385255bde9c2cbdf38849e00f",
+  "node": "kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f"
+}

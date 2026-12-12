@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Order Recovery · Radiolaria</title>
+<style>
+:root{color-scheme:dark;--bg:#0e141a;--ink:#f1f3ef;--mut:#aebeca;--g:#99f3ca;--line:#344550;--soft:#1b2730;--warm:#ffc47b;--red:#ffa5a6;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 80% 70% at 87% 0,#1b3439,transparent),var(--bg);color:var(--ink);min-height:100vh;line-height:1.5}main{max-width:1190px;padding:0 32px 30px;margin:auto}header,nav,.row,.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:670;letter-spacing:.01em;font-size:20px;display:flex;align-items:center;gap:10px}svg{color:var(--g)}header{padding:17px 0;border-bottom:1px solid var(--line)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:4px}
+code,time,small,.label,.metric span,.cap b,em{font:500 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+small,.label,.metric span,em{text-transform:uppercase;letter-spacing:.07em;color:var(--mut);font-size:11px}
+.right{margin-left:auto}.flag{font-size:11px;font-weight:650;color:var(--g);padding:5px 11px;border:1px solid #497464;border-radius:50px;letter-spacing:.06em}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.12;letter-spacing:-.045em;margin:0 0 7px}
+p{margin:0;color:var(--mut)}.top{margin:24px 0;justify-content:space-between}button{color:inherit;font:inherit;cursor:pointer}
+nav{gap:18px;margin:14px 0 24px}a{color:var(--g);text-underline-offset:4px;font-size:14px}
+.chart{display:grid;grid-template-columns:94px repeat(4,minmax(0,1fr));gap:5px}
+.stage,.axis{display:grid;grid-template-rows:65px repeat(2,minmax(78px,1fr));text-align:left;border:1px solid transparent;border-radius:12px;background:none;padding:0}
+.axis>*{display:flex;align-items:center;color:var(--mut);font-size:15px}
+.axis small{font-size:11px}.stage{background:#152129;transition:background .15s,border-color .15s;overflow:hidden}
+.stage:hover{background:#23333d}.stage[aria-pressed=true]{background:#1b3838;border-color:var(--g)}
+.cap{font-size:15px;font-weight:620;padding:10px 15px;background:#ffffff04}
+.cap b{color:var(--mut);padding-right:7px}.stage[aria-pressed=true] .cap b{color:var(--g)}time{display:block;color:var(--mut);margin:4px 0 0 25px}
+.cell{display:flex;flex-direction:column;justify-content:center;padding:12px 15px;border-top:1px solid var(--line);font-size:13px;color:#c8d4d8}
+.cell strong{font-size:clamp(15px,1.43vw,18px);font-weight:620;letter-spacing:-.015em;line-height:1.3;margin-bottom:3px}
+em{display:none}.ok{color:var(--g)}.warn{color:var(--warm)}
+.detail{margin:13px 0 20px;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:34px;padding:21px 24px;background:var(--soft);border-radius:12px}
+[hidden]{display:none!important}h2{font-size:20px;line-height:1.28;margin:0 0 8px;letter-spacing:-.02em}
+.detail p{font-size:15px;color:#cfdae1;max-width:64ch}
+.kv{display:grid;grid-template-columns:155px 1fr;gap:12px;padding:6px 0;font-size:13px;align-items:baseline}
+.kv span{color:var(--mut)}.kv+.kv{border-top:1px solid #ffffff10}code{min-width:0;color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:10px 0 19px}.metric{padding:0 15px;border-left:1px solid var(--line)}.metric:first-child{border:0;padding-left:0}
+.metric strong{display:block;font-weight:560;font-size:21px;letter-spacing:-.025em}.metric i{font-size:14px;font-style:normal;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:13px 0}summary{cursor:pointer;font-size:15px;font-weight:550}
+summary::marker{color:var(--g)}footer{border-top:1px solid var(--line);padding:15px 0;font-size:13px;color:var(--mut)}
+.note{font-size:13px;margin-bottom:8px}.note span{float:right}
+@media(max-width:930px){.chart{grid-template-columns:repeat(2,minmax(0,1fr))}.axis{display:none}em{display:block}.stage{grid-template-rows:60px repeat(2,minmax(94px,1fr))}.detail{grid-template-columns:1fr;gap:15px}.detail p{max-width:none}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(3){border:none;padding-left:0}}
+@media(max-width:600px){main{padding:0 14px 20px}.brand{font-size:17px}header .label,.note span{display:none}.flag{font-size:9px}.top{margin:19px 0}.top p{font-size:14px}.cap,.cell{padding:8px}.cap{font-size:13px}.cap b{padding-right:1px}time{margin-left:0}.cell{font-size:12px}.cell strong{font-size:15px}.stage{grid-template-rows:62px repeat(2,minmax(100px,1fr))}.detail{padding:16px}.kv{grid-template-columns:1fr;gap:4px}.metric strong{font-size:17px}.metric i{font-size:12px}.metric span{font-size:10px}.metric{padding:0 0 0 12px}}
+</style></head><body><main>
+<header><div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 1 25 7.5v13L14 27 3 20.5v-13Z M14 6l7 12H7Z"/><circle cx="14" cy="14" r="2" fill="currentColor"/></svg>Radiolaria</div><span class="label">Engineering lab / KARS + Green</span><span class="flag right">@@MODE@@</span></header>
+<div class="top"><div><h1>Order recovery</h1><p>Two Margheritas at 12 GAME EUR each. Both replies went missing after commit.</p></div><small>@@DATE@@ · Order @@ID@@</small></div>
+<div class="note">Select a moment to inspect the evidence. <span>Local training run · UTC</span></div>
+<div class="chart" role="group" aria-label="Service and order timeline"><div class="axis" aria-hidden="true"><small>UTC</small><b>Service</b><b>Order</b></div>@@BUTTONS@@</div>
+<div aria-live="polite">@@PANES@@</div>
+<small>Final ledger · closed game</small>
+<div class="metrics"><div class="metric"><span>Payment</span><strong>1 debit <i>· 24 GAME EUR</i></strong></div><div class="metric"><span>Balance</span><strong>30 → 6 <i>GAME EUR</i></strong></div><div class="metric"><span>Kitchen</span><strong>1 ticket <i>· @@TICKET@@</i></strong></div><div class="metric"><span>History read</span><strong>0 new effects</strong></div></div>
+@@MORE@@
+<nav aria-label="Evidence files">@@LINKS@@</nav>
+<footer>These are saved observations. Times for Green events use a local monotonic clock aligned to UTC for display. Use event sequence for ordering. The test harness made the operator and owner decisions. To run a new experiment on an Apple silicon Mac, see <code>README.md</code> and <code>Run.command</code>.</footer>
+</main><script>
+const stages=[...document.querySelectorAll('.stage')]
+function select(i){
+ stages.forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j})
+}
+stages.forEach((b,i)=>{
+ b.addEventListener('click',()=>select(i))
+ b.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  const j=(i+(e.key==='ArrowRight'?1:3))%4
+  select(j);stages[j].focus()
+ })
+})
+</script></body></html>

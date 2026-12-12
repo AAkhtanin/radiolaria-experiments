@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "role": "bank",
+      "calls": [
+        "RECONCILE",
+        "POST"
+      ],
+      "receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "signed_replies_still_valid": 2,
+      "original_matches": [
+        true,
+        true
+      ],
+      "crossed_matches": [
+        false,
+        false
+      ],
+      "kit_verifier_on_swapped_copy": "REFUSED"
+    },
+    {
+      "role": "kitchen",
+      "calls": [
+        "RECONCILE",
+        "ACCEPT"
+      ],
+      "receipt_sha256": "7ea93d5a7956e016c8bf7a2e8edf54861ddd7571cf42152dcb3ae60aec94817c",
+      "signed_replies_still_valid": 2,
+      "original_matches": [
+        true,
+        true
+      ],
+      "crossed_matches": [
+        false,
+        false
+      ],
+      "kit_verifier_on_swapped_copy": "REFUSED"
+    }
+  ],
+  "original_rechecked": true
+}

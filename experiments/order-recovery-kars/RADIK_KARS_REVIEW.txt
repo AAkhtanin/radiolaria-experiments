@@ -1,0 +1,3817 @@
+ORDER RECOVERY  /  RADIOLARIA GREEN AND AZURE KARS
+Evidence for review  •  12 December 2026  •  One recorded local training purchase
+
+The replacement service answered while the buyer was still waiting for a kitchen
+receipt. Green later recovered the ticket for that same order. Two Margheritas
+cost 24 GAME EUR. The training bank posted one debit, the balance fell from 30
+to 6 and the kitchen issued one ticket. Reading history left both ledgers intact.
+A separate draft for 30 GAME EUR was declined for insufficient funds.
+
+Recorded sequence in UTC
+10:22:01.874  The bank committed the debit and withheld its reply.
+10:22:03.589  The buyer accepted the original bank receipt.
+10:22:04.440  The kitchen had committed a ticket and withheld its reply.
+              The buyer recorded KITCHEN_DELIVERY_UNKNOWN, event 26.
+10:22:05.650  After scripted approval, KARS deleted the zero-Pod quota.
+              Kubernetes could now start a replacement handler.
+10:22:07.280  A fresh probe received a response from the new Pod.
+10:22:07.281  Buyer PID 90800 still showed zero kitchen receipts.
+10:22:07.311  The handler returned the lookup for the pending order.
+10:22:07.425  After the comparison on copies, the buyer still had zero receipts
+              from the kitchen. The owner then admitted the matching lookup.
+10:22:08.885  Green recorded KITCHEN_RECEIPT_ACCEPTED, event 31.
+
+Audit fields from evidence/service.json
+  action.uid  24bbf9f1-74ca-408c-b353-a39fa45a5a3b
+  auditID     abaf9960-c91c-44d3-89eb-27b7ede6a283
+  user        system:serviceaccount:kars-system:kars-controller
+  verb        delete   resourcequotas   orders/hold   HTTP 200
+  new Pod     811911c1-15e3-4949-8516-34cb58a65ef7
+  order       gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f
+  ticket receipt SHA-256 at commit, return, acceptance and history read
+  7ea93d5a7956e016c8bf7a2e8edf54861ddd7571cf42152dcb3ae60aec94817c
+
+The other signed purchase also cost 24. Its order and payment differed. The
+comparison ran on copies. Only the matching inquiry entered the live buyer.
+Direct scaling by KARS failed in a separate probe with HTTP 400. The successful
+run used DeleteResourceQuota. One operator scripted the test identities.
+This file supports inspection of the retained public records. Trust rests on
+the local keys and audit extracts. It contains no private ledgers.
+
+Source ZIP  RADIK_Order_Recovery_KARS_20261212.zip
+SHA-256     99a82c3c66f41b658c4c718c5fad43b9fe96be364e5e83881a64cf1383be7514
+
+REVIEW GUIDE
+
+The complete seven JSON files below preserve their original UTF-8 bytes. Each
+section includes the source path relative to Order Recovery, length and SHA-256.
+The JSON starts on the line after BEGIN JSON and includes the final newline
+before END JSON. The markers and section headings are outside the hashed bytes.
+The archive digest identifies the original package and requires that package
+for independent recomputation. Reading this text alone is a document review.
+
+One recorded purchase
+  evidence/verified.json is the reported outcome and list of altered copies.
+  evidence/timing.json includes preparation and cluster cleanup.
+  evidence/service.json records the KARS action, handler and waiting buyer.
+  evidence/green.json records the order, keys, signed responses and history.
+  evidence/preflight.json documents versions and a separate readiness canary.
+Independent controls
+  kit/foreign.json holds the second signed purchase used for comparison.
+  kit/scale-failure.json records the separate failed scaling attempt.
+
+Service and order
+The lab driver set desired replicas to zero and then requested one replica under
+a zero-Pod quota. The API records identify the proposer and operator by actingAs.
+The controller removed the quota. The controller's later Recovered status and
+the first application response have separate timestamps. The live probe gives
+the service observation above. Green timestamps use the alignment sample from
+service.clock_sample and the monotonic times in green.events. Sequence numbers
+govern the order of Green events.
+
+The job links run_id, order_id and bank_receipt_sha256 from opened.job through
+delivery.request.job and delivery.response.command. The nonce, Pod UID and
+handler_log bind the response to this handler. Compare overlap and still_waiting
+with owner.just_before. Green restarted the kitchen through its supervisor.
+The new process signed the outer response. Its receipt retains the original
+kitchen signature. The independent comparison of a missing document yields
+MISSING_RECEIPT. The archived purchase yields WRONG_ORDER. Both leave the
+outcome unresolved. The earlier failed scaling probe and the canary belong
+outside this purchase timeline.
+
+Gate 5 signature and receipt checks
+For these ASCII records, canonical JSON has recursively sorted object keys,
+unchanged array order, compact separators, no extra whitespace and UTF-8
+encoding. Record-file checksums above the JSON sections cover literal bytes.
+A receipt digest covers the canonical complete signed envelope.
+
+An envelope contains value, commitment and signature. Its commitment ties
+artifact_hash to the SHA-256 of canonical value. The commitment_id has prefix
+g5commit: followed by the hexadecimal SHA-256 of the canonical object with
+fields purpose and value. The commitment_scope has prefix gate5: and suffix
+:v01 around the purpose. The manifest_hash for the original bank and kitchen
+receipts is the canonical order digest. Reconciliation requests and outer
+responses use their respective policy digests. Check the owner root and key
+against the role and process generation.
+
+The commitment hash covers these consecutive binary segments in order.
+  1. The ASCII string HEDGEHOG_KERNEL_V01 followed by one zero byte.
+  2. The length of the next domain string as four big-endian bytes.
+  3. The ASCII string hedgehog.kernel.root_commitment.v01
+  4. The canonical commitment length as eight big-endian bytes.
+  5. The canonical commitment bytes.
+Ed25519 authenticates the raw 32-byte SHA-256 of those segments. The public
+key and signature are hexadecimal in the records. The first-generation keys
+authenticate the original receipts. The second-generation keys authenticate
+the outer responses. The foreign purchase carries its own original keys.
+
+Compare the kitchen cut digest with the canonical signed receipt in kitchen,
+the nested receipt in the response to RECONCILE, the buyer's accepted envelope
+and the history envelope. The bank receipt digest and order ID must match
+the kitchen receipt and the original pending job. Identical totals alone leave
+the order identity open.
+
+===== evidence/verified.json =====
+Bytes    653
+SHA-256  c2cb79fcb5dd7d15d9e3a186c19d3b15d3ab24b3951731bdbca4cc5cc3449971
+BEGIN JSON
+{
+  "action": "24bbf9f1-74ca-408c-b353-a39fa45a5a3b",
+  "balance_minor": 600,
+  "cluster": "orlab-22e2e363efe4",
+  "debits": 1,
+  "foreign": "WRONG_ORDER",
+  "order": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+  "original_rechecked": true,
+  "phase": "Recovered",
+  "receipt": "7ea93d5a7956e016c8bf7a2e8edf54861ddd7571cf42152dcb3ae60aec94817c",
+  "rejected_copies": [
+    "ticket count",
+    "signature",
+    "substituted receipt",
+    "audit identity",
+    "premature closure"
+  ],
+  "status": "VERIFIED",
+  "ticket": "kitchenticket:5c113ebd69dc9cd446f32e6d7ac4a25896b3b189d0c640a0b645434fc576b3e4",
+  "tickets": 1
+}
+END JSON
+
+===== evidence/timing.json =====
+Bytes    110
+SHA-256  f90d31e8441a08ea29633601179b7a1434f817b366f8d688636eeeb51f59ac31
+BEGIN JSON
+{
+  "cleanup": {
+    "at": 1797070956350
+  },
+  "started_ms": 1797070851310,
+  "verified_ms": 1797070956454
+}
+END JSON
+
+===== evidence/service.json =====
+Bytes    25356
+SHA-256  66563a81d75d6f992a655b19a67971cc75889e0096e893f47768bfd0bb3bbefc
+BEGIN JSON
+{
+  "action": {
+    "api_metadata": [
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:21:49.357146Z",
+        "auditID": "6a932863-e1df-4b7a-a2e1-ff99dcbcc01e",
+        "code": 201,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "orders",
+          "resource": "deployments"
+        },
+        "user": "kubernetes-admin",
+        "verb": "create"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:21:52.213319Z",
+        "auditID": "ce672702-d074-494e-a1d6-d93d747d5ff8",
+        "code": 200,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "orders",
+          "resource": "deployments",
+          "resourceVersion": "707",
+          "subresource": "scale",
+          "uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7"
+        },
+        "user": "kubernetes-admin",
+        "verb": "update"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.045997Z",
+        "auditID": "28f20092-cb54-4d44-901a-e3479112f7a4",
+        "code": 201,
+        "ref": {
+          "apiVersion": "v1",
+          "name": "hold",
+          "namespace": "orders",
+          "resource": "resourcequotas"
+        },
+        "user": "kubernetes-admin",
+        "verb": "create"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.129795Z",
+        "auditID": "5ccec268-4dab-47ab-87d3-ec5c3ceff9cb",
+        "code": 200,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "orders",
+          "resource": "deployments",
+          "resourceVersion": "732",
+          "subresource": "scale",
+          "uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7"
+        },
+        "user": "kubernetes-admin",
+        "verb": "update"
+      },
+      {
+        "actingAs": "system:serviceaccount:kars-sre:proposer",
+        "at": "2026-12-12T10:22:05.373165Z",
+        "auditID": "699abd2b-f1c5-448c-a763-d0efc2f7adf1",
+        "code": 201,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-orders",
+          "namespace": "kars-sre",
+          "resource": "karssreactions"
+        },
+        "user": "kubernetes-admin",
+        "verb": "create"
+      },
+      {
+        "actingAs": "system:serviceaccount:kars-sre:operator",
+        "at": "2026-12-12T10:22:05.641814Z",
+        "auditID": "74d11b38-656a-4bee-846e-6c37d928eee5",
+        "code": 200,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-orders",
+          "namespace": "kars-sre",
+          "resource": "karssreactions"
+        },
+        "user": "kubernetes-admin",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.646358Z",
+        "auditID": "3b89510f-aaa4-48ce-89fe-51333b4434d9",
+        "code": 201,
+        "ref": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "apiVersion": "v1",
+          "name": "kars-sre-write-24bbf9f1",
+          "resource": "clusterrolebindings"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.650172Z",
+        "auditID": "abaf9960-c91c-44d3-89eb-27b7ede6a283",
+        "code": 200,
+        "ref": {
+          "apiVersion": "v1",
+          "name": "hold",
+          "namespace": "orders",
+          "resource": "resourcequotas"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "delete"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.653892Z",
+        "auditID": "6ae0e4f4-0267-4881-95ec-aff747eac923",
+        "code": 200,
+        "ref": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "apiVersion": "v1",
+          "name": "kars-sre-write-24bbf9f1",
+          "resource": "clusterrolebindings"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "delete"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.656961Z",
+        "auditID": "d8ac2f02-3a08-4209-8ab2-47f949e3e565",
+        "code": 200,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-orders",
+          "namespace": "kars-sre",
+          "resource": "karssreactions",
+          "subresource": "status"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:35.694414Z",
+        "auditID": "0f2ebd1a-0759-407b-a4dd-1ae615f74206",
+        "code": 200,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-orders",
+          "namespace": "kars-sre",
+          "resource": "karssreactions",
+          "subresource": "status"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      }
+    ],
+    "before_approval": {
+      "at_ms": 1797070925563,
+      "available": 0,
+      "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+      "desired": 1,
+      "pods": [],
+      "ready": []
+    },
+    "logs": [
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:05.375836Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:05.643365Z"
+      },
+      {
+        "fields": {
+          "crb": "kars-sre-write-24bbf9f1",
+          "message": "Created one-shot CRB for SRE action",
+          "role": "kars-sre-writer-quotas"
+        },
+        "timestamp": "2026-12-12T10:22:05.646614Z"
+      },
+      {
+        "fields": {
+          "message": "DeleteResourceQuota executed",
+          "name": "hold",
+          "ns": "orders"
+        },
+        "timestamp": "2026-12-12T10:22:05.650527Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "message": "Action executed; entering Recovery watch"
+        },
+        "timestamp": "2026-12-12T10:22:05.657203Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:05.658660Z"
+      },
+      {
+        "fields": {
+          "available": 0,
+          "deployment": "handler",
+          "desired": 1,
+          "message": "Recovery observer: workload not yet available",
+          "ns": "orders"
+        },
+        "timestamp": "2026-12-12T10:22:05.660222Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:15.663642Z"
+      },
+      {
+        "fields": {
+          "message": "Recovery observer: recent failure event still present",
+          "ns": "orders"
+        },
+        "timestamp": "2026-12-12T10:22:15.670378Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:25.672445Z"
+      },
+      {
+        "fields": {
+          "message": "Recovery observer: recent failure event still present",
+          "ns": "orders"
+        },
+        "timestamp": "2026-12-12T10:22:25.678057Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:35.684187Z"
+      },
+      {
+        "fields": {
+          "message": "Recovery observer: no recent failure events \u2014 Recovered",
+          "ns": "orders"
+        },
+        "timestamp": "2026-12-12T10:22:35.689461Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:35.696145Z"
+      }
+    ],
+    "name": "sre-action-orders",
+    "observations": [
+      {
+        "at_ms": 1797070925380,
+        "rv": "764",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "hold",
+              "namespace": "orders"
+            },
+            "type": "DeleteResourceQuota"
+          },
+          "approval": {
+            "state": "Pending"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": null
+      },
+      {
+        "at_ms": 1797070925647,
+        "rv": "766",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "hold",
+              "namespace": "orders"
+            },
+            "type": "DeleteResourceQuota"
+          },
+          "approval": {
+            "state": "Approved"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": null
+      },
+      {
+        "at_ms": 1797070925684,
+        "rv": "770",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "hold",
+              "namespace": "orders"
+            },
+            "type": "DeleteResourceQuota"
+          },
+          "approval": {
+            "state": "Approved"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": {
+          "appliedAt": "2026-12-12T10:22:05.654135460+00:00",
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-12T10:22:05.654193169+00:00",
+              "message": "Awaiting recovery observation",
+              "observedGeneration": 0,
+              "reason": "PendingRecovery",
+              "status": "False",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:22:05.654199085+00:00",
+              "message": "Operator approved the proposal",
+              "observedGeneration": 0,
+              "reason": "Approved",
+              "status": "True",
+              "type": "Approved"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:22:05.654201585+00:00",
+              "message": "Typed action executed via short-lived token",
+              "observedGeneration": 0,
+              "reason": "Executed",
+              "status": "True",
+              "type": "Executed"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Applied",
+          "writerCrbName": "kars-sre-write-24bbf9f1"
+        }
+      },
+      {
+        "at_ms": 1797070955744,
+        "rv": "837",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "hold",
+              "namespace": "orders"
+            },
+            "type": "DeleteResourceQuota"
+          },
+          "approval": {
+            "state": "Approved"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-12T10:22:35.689490710+00:00",
+              "message": "no FailedCreate events in last 30s",
+              "observedGeneration": 0,
+              "reason": "Recovered",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:22:35.689494544+00:00",
+              "message": "",
+              "observedGeneration": 0,
+              "reason": "Approved",
+              "status": "True",
+              "type": "Approved"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:22:35.689496044+00:00",
+              "message": "no FailedCreate events in last 30s",
+              "observedGeneration": 0,
+              "reason": "Recovered",
+              "status": "False",
+              "type": "Degraded"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Recovered"
+        }
+      }
+    ],
+    "uid": "24bbf9f1-74ca-408c-b353-a39fa45a5a3b",
+    "waiting": {
+      "at_ms": 1797070925564,
+      "kitchen_receipts": 0,
+      "pending": {
+        "bank_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "bank_state": "POSTED",
+        "new_intent_allowed": false,
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "receipt_received": false,
+        "reconcile_only": true,
+        "state": "KITCHEN_UNKNOWN_DELIVERY"
+      },
+      "pid": 90800,
+      "seq": 26,
+      "status": "UNKNOWN_DELIVERY"
+    }
+  },
+  "blocked": {
+    "at_ms": 1797070925328,
+    "error": "Error from server (ServiceUnavailable): no endpoints available for service \"handler\"",
+    "request": {
+      "nonce": "1f830d25cebd400e9f8e847c0a7c4a45"
+    }
+  },
+  "challenge": {
+    "checker": "proof.mjs / assess (copy)",
+    "missing": {
+      "outcome": "UNRESOLVED",
+      "reason": "MISSING_RECEIPT"
+    },
+    "other": {
+      "amount_minor": 2400,
+      "currency": "GAME_EUR",
+      "different": [
+        "order_id",
+        "order_sha256",
+        "bank_receipt_sha256",
+        "bank_receipt_ref",
+        "draft_sha256"
+      ],
+      "outcome": "UNRESOLVED",
+      "reason": "WRONG_ORDER",
+      "receipt_sha256": "614db1bf17606e32e6f71baf9c2efaffa981fe791703ebdc7839cf46a53a6bff",
+      "source_order": "gameorder:b3dbfc8127360be06089afd950ba13da6ca65bc1a861e9b4d91a0796bbf566e8",
+      "source_signatures_verified": 2
+    }
+  },
+  "clock_sample": {
+    "at_ms": 1797070912021,
+    "monotonic_ns": 4137281438640791
+  },
+  "delivery": {
+    "at_ms": 1797070927311,
+    "request": {
+      "job": {
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+      },
+      "nonce": "e995d90ffc9e4085b8d4cc23e036eaee"
+    },
+    "response": {
+      "at_ms": 1797070927306,
+      "command": {
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "kind": "RECONCILE",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+      },
+      "job_sha256": "1d7a78545df38924d5b1af4fb8f956302ffbe8edd56c63bf9e97725f75f4ef59",
+      "nonce": "e995d90ffc9e4085b8d4cc23e036eaee",
+      "path": "/job",
+      "pod_uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+    }
+  },
+  "down_at_order": {
+    "at_ms": 1797070924950,
+    "available": 0,
+    "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+    "desired": 0,
+    "pods": [],
+    "ready": []
+  },
+  "failed_delivery": {
+    "at_ms": 1797070924989,
+    "error": "Error from server (ServiceUnavailable): no endpoints available for service \"handler\"",
+    "request": {
+      "job": {
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+      },
+      "nonce": "369fed477ba041dd8369352a935d2e30"
+    }
+  },
+  "handler_log": [
+    {
+      "at_ms": 1797070927274,
+      "nonce": "b08f2936968a448c834765f256e1fca2",
+      "path": "/probe",
+      "pod_uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+    },
+    {
+      "at_ms": 1797070927306,
+      "command": {
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "kind": "RECONCILE",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+      },
+      "job_sha256": "1d7a78545df38924d5b1af4fb8f956302ffbe8edd56c63bf9e97725f75f4ef59",
+      "nonce": "e995d90ffc9e4085b8d4cc23e036eaee",
+      "path": "/job",
+      "pod_uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+    }
+  ],
+  "hold": {
+    "failed_create": "Error creating: pods \"handler-64c85ccd66-h7rpb\" is forbidden: exceeded quota: hold, requested: pods=1, used: pods=0, limited: pods=0",
+    "hard": {
+      "pods": "0"
+    },
+    "state": {
+      "at_ms": 1797070925292,
+      "available": 0,
+      "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+      "desired": 1,
+      "pods": [],
+      "ready": []
+    },
+    "uid": "c732dd14-2f7d-4b25-9655-5d561abe54c6"
+  },
+  "initial": {
+    "at_ms": 1797070912021,
+    "available": 1,
+    "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+    "desired": 1,
+    "pods": [
+      "95ca88bf-3ed5-4977-82a0-324bf2d9ec1b"
+    ],
+    "ready": [
+      "95ca88bf-3ed5-4977-82a0-324bf2d9ec1b"
+    ]
+  },
+  "new_pod": {
+    "image": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "image_id": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "replica_set": "ccda3c4e-79ec-46bc-81d5-200e361a13e1",
+    "token_mount": false,
+    "uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+  },
+  "old_log": {
+    "at_ms": 1797070912116,
+    "nonce": "928171cb78b1406480d616887c4834af",
+    "path": "/probe",
+    "pod_uid": "95ca88bf-3ed5-4977-82a0-324bf2d9ec1b"
+  },
+  "old_pod": {
+    "image": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "image_id": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "replica_set": "ccda3c4e-79ec-46bc-81d5-200e361a13e1",
+    "token_mount": false,
+    "uid": "95ca88bf-3ed5-4977-82a0-324bf2d9ec1b"
+  },
+  "old_probe": {
+    "at_ms": 1797070912119,
+    "request": {
+      "nonce": "928171cb78b1406480d616887c4834af"
+    },
+    "response": {
+      "at_ms": 1797070912116,
+      "nonce": "928171cb78b1406480d616887c4834af",
+      "path": "/probe",
+      "pod_uid": "95ca88bf-3ed5-4977-82a0-324bf2d9ec1b"
+    }
+  },
+  "opened": {
+    "bank": {
+      "new_intent_allowed": false,
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+      "receipt_received": false,
+      "reconcile_only": true,
+      "request_ref": "gamerequest:d67637eebca084eb2e127cf0d488a75b2fee43d4cd8ca0f0cacf735e994b17e6",
+      "state": "UNKNOWN_DELIVERY",
+      "version": "green.game_pending.v01"
+    },
+    "consent": {
+      "at_ms": 1797070920905,
+      "prompt": {
+        "amount_minor": 2400,
+        "bank": "root:radik:game_bank",
+        "currency": "GAME_EUR",
+        "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+        "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+        "intent_id": "gameintent:1750ff07754941d6aa16ca71cd774145",
+        "item": "margherita",
+        "quantity": 2
+      }
+    },
+    "held": {
+      "at_ms": 1797070924821,
+      "kitchen_receipts": 0,
+      "pending": {
+        "bank_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "bank_state": "POSTED",
+        "new_intent_allowed": false,
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "receipt_received": false,
+        "reconcile_only": true,
+        "state": "KITCHEN_UNKNOWN_DELIVERY"
+      },
+      "pid": 90800,
+      "seq": 26,
+      "status": "UNKNOWN_DELIVERY"
+    },
+    "job": {
+      "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+      "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+    }
+  },
+  "overlap": {
+    "at_ms": 1797070927281,
+    "kitchen_receipts": 0,
+    "pending": {
+      "bank_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+      "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "bank_state": "POSTED",
+      "new_intent_allowed": false,
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+      "receipt_received": false,
+      "reconcile_only": true,
+      "state": "KITCHEN_UNKNOWN_DELIVERY"
+    },
+    "pid": 90800,
+    "seq": 26,
+    "status": "UNKNOWN_DELIVERY"
+  },
+  "owner": {
+    "at_ms": 1797070927427,
+    "closed_ms": 1797070930781,
+    "just_before": {
+      "at_ms": 1797070927426,
+      "kitchen_receipts": 0,
+      "pending": {
+        "bank_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "bank_state": "POSTED",
+        "new_intent_allowed": false,
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "receipt_received": false,
+        "reconcile_only": true,
+        "state": "KITCHEN_UNKNOWN_DELIVERY"
+      },
+      "pid": 90800,
+      "seq": 26,
+      "status": "UNKNOWN_DELIVERY"
+    },
+    "owner_command": {
+      "kind": "RECONCILE",
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f"
+    },
+    "second": {
+      "at_ms": 1797070929662,
+      "prompt": {
+        "amount_minor": 3000,
+        "bank": "root:radik:game_bank",
+        "currency": "GAME_EUR",
+        "draft_id": "draft:64a60b95877049eea161e32fb3f163fdcf92fe9e2d0e21d8f6dfff24506716f9",
+        "draft_sha256": "0b92e2e70901ece239a73c22a81cbd1a732d076ef55516fcd4aea8c779032c95",
+        "intent_id": "gameintent:ec0ccf2c4187b1f36b4b923e500c92ca",
+        "item": "margherita",
+        "quantity": 2
+      }
+    }
+  },
+  "probe": {
+    "at_ms": 1797070927280,
+    "request": {
+      "nonce": "b08f2936968a448c834765f256e1fca2"
+    },
+    "response": {
+      "at_ms": 1797070927274,
+      "nonce": "b08f2936968a448c834765f256e1fca2",
+      "path": "/probe",
+      "pod_uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+    }
+  },
+  "restored": {
+    "at_ms": 1797070927211,
+    "available": 1,
+    "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+    "desired": 1,
+    "pods": [
+      "811911c1-15e3-4949-8516-34cb58a65ef7"
+    ],
+    "ready": [
+      "811911c1-15e3-4949-8516-34cb58a65ef7"
+    ]
+  },
+  "still_waiting": {
+    "at_ms": 1797070927425,
+    "kitchen_receipts": 0,
+    "pending": {
+      "bank_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+      "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "bank_state": "POSTED",
+      "new_intent_allowed": false,
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+      "receipt_received": false,
+      "reconcile_only": true,
+      "state": "KITCHEN_UNKNOWN_DELIVERY"
+    },
+    "pid": 90800,
+    "seq": 26,
+    "status": "UNKNOWN_DELIVERY"
+  },
+  "wrong_command": {
+    "checker": "bridge.admit (copy)",
+    "refusal": "command does not match the durable job",
+    "submitted": {
+      "at_ms": 1797070927306,
+      "command": {
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "kind": "RECONCILE",
+        "order_id": "gameorder:b3dbfc8127360be06089afd950ba13da6ca65bc1a861e9b4d91a0796bbf566e8",
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+      },
+      "job_sha256": "1d7a78545df38924d5b1af4fb8f956302ffbe8edd56c63bf9e97725f75f4ef59",
+      "nonce": "e995d90ffc9e4085b8d4cc23e036eaee",
+      "path": "/job",
+      "pod_uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+    }
+  },
+  "zero": {
+    "at_ms": 1797070916974,
+    "available": 0,
+    "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+    "desired": 0,
+    "pods": [],
+    "ready": []
+  }
+}
+END JSON
+
+===== evidence/green.json =====
+Bytes    96482
+SHA-256  6a66238959358443e54f443d95727a3eff625d33b0d3fa983e61e35021ad85e5
+BEGIN JSON
+{
+  "bank": {
+    "customer": {
+      "commitment": {
+        "artifact_hash": "9fca102b7b7e2bace9db39f53eadf5fa495e4e3ff97bcd8d9f0b560c0e34d02d",
+        "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+        "commitment_scope": "gate5:GAME_RECEIPT:v01",
+        "commitment_version": "v0.1",
+        "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+        "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "owner_root_id": "root:radik:game_bank",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "signature": {
+        "algorithm": "Ed25519",
+        "commitment_hash": "4c62cbed88b105ed418fde91ddf6ec9a21c759316e1dbd606968e1373cb0307c",
+        "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+        "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+        "owner_root_id": "root:radik:game_bank",
+        "signature_hex": "c60d73114f3431f65d71044e6035b78e9bc4f0465117e7a42c74b01c1667b6fc3adc7e8489652e3fb3ec061fd6e7f275507869f5fbdbb64cbd2edd4c2ba61003",
+        "signature_version": "v0.1",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "value": {
+        "amount_minor": 2400,
+        "balance_after_minor": 600,
+        "balance_before_minor": 3000,
+        "bank": "root:radik:game_bank",
+        "consumed_work_ref": "work_results:c6a96feef543e02bc6385615c560108fd5fe50d89cee9805c7ac9f4f0e698301",
+        "currency": "GAME_EUR",
+        "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+        "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+        "effect_core_sha256": "c6544c0f61d53a187d4d93c8bc8949c9dfbd181d715e4ed43b3464aa147cf150",
+        "fulfillment": false,
+        "native_proof_sha256": "8bbb6f4b13fba0fd77a03f32947102e89a231a0b216764aae60a8a868d80adef",
+        "native_receipt_ref": "effect_receipt_v01:9d8bac113b1b6cebb835f5ee6e9858e75aa7b5b008afc895788a48a34aa3bfdc",
+        "offer_body_sha256": "55fbcf7d6649ec1d85827ba84fa4dab06500f5d432babfe8f7c9f4385074813f",
+        "offer_pointer_ref": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "packet_ref": "acp_v02:1c968c32785c5c32841d24df6b3bb954e06ecde7b1fcef56da8b7043a57f52e4",
+        "payee": "root:radik:pizzeria",
+        "payer": "root:radik:customer",
+        "reason": "SUFFICIENT_GAME_FUNDS",
+        "receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "root_decision_ref": "233c34aa94f4b199aa62abf754f6cdf416bd07983cbcd1e03f8ddf36c85eb5d7",
+        "simulated": true,
+        "state": "POSTED",
+        "version": "green.game_receipt.v01"
+      }
+    },
+    "cut": {
+      "account": {
+        "balance_minor": 600,
+        "currency": "GAME_EUR",
+        "debits": 1,
+        "total_debit_minor": 2400
+      },
+      "after_durable_commit": true,
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+      "receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "response_sent": false
+    },
+    "history": {
+      "commitment": {
+        "artifact_hash": "9fca102b7b7e2bace9db39f53eadf5fa495e4e3ff97bcd8d9f0b560c0e34d02d",
+        "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+        "commitment_scope": "gate5:GAME_RECEIPT:v01",
+        "commitment_version": "v0.1",
+        "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+        "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "owner_root_id": "root:radik:game_bank",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "signature": {
+        "algorithm": "Ed25519",
+        "commitment_hash": "4c62cbed88b105ed418fde91ddf6ec9a21c759316e1dbd606968e1373cb0307c",
+        "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+        "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+        "owner_root_id": "root:radik:game_bank",
+        "signature_hex": "c60d73114f3431f65d71044e6035b78e9bc4f0465117e7a42c74b01c1667b6fc3adc7e8489652e3fb3ec061fd6e7f275507869f5fbdbb64cbd2edd4c2ba61003",
+        "signature_version": "v0.1",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "value": {
+        "amount_minor": 2400,
+        "balance_after_minor": 600,
+        "balance_before_minor": 3000,
+        "bank": "root:radik:game_bank",
+        "consumed_work_ref": "work_results:c6a96feef543e02bc6385615c560108fd5fe50d89cee9805c7ac9f4f0e698301",
+        "currency": "GAME_EUR",
+        "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+        "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+        "effect_core_sha256": "c6544c0f61d53a187d4d93c8bc8949c9dfbd181d715e4ed43b3464aa147cf150",
+        "fulfillment": false,
+        "native_proof_sha256": "8bbb6f4b13fba0fd77a03f32947102e89a231a0b216764aae60a8a868d80adef",
+        "native_receipt_ref": "effect_receipt_v01:9d8bac113b1b6cebb835f5ee6e9858e75aa7b5b008afc895788a48a34aa3bfdc",
+        "offer_body_sha256": "55fbcf7d6649ec1d85827ba84fa4dab06500f5d432babfe8f7c9f4385074813f",
+        "offer_pointer_ref": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "packet_ref": "acp_v02:1c968c32785c5c32841d24df6b3bb954e06ecde7b1fcef56da8b7043a57f52e4",
+        "payee": "root:radik:pizzeria",
+        "payer": "root:radik:customer",
+        "reason": "SUFFICIENT_GAME_FUNDS",
+        "receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "root_decision_ref": "233c34aa94f4b199aa62abf754f6cdf416bd07983cbcd1e03f8ddf36c85eb5d7",
+        "simulated": true,
+        "state": "POSTED",
+        "version": "green.game_receipt.v01"
+      }
+    },
+    "messages": [
+      {
+        "epoch": 1,
+        "op": "POST",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "request": null,
+        "request_id": "gamerequest:d67637eebca084eb2e127cf0d488a75b2fee43d4cd8ca0f0cacf735e994b17e6",
+        "request_sha256": "5c1ad90b04911cf7dd0280e009dd796825dc75c0e3191142de9450be67ff7e54",
+        "response": null
+      },
+      {
+        "epoch": 2,
+        "op": "RECONCILE",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "request": {
+          "commitment": {
+            "artifact_hash": "3c41aca2f4a28b7c94cb086fdc5a3c854f428ea680caba8a4c478d2af656c64f",
+            "commitment_id": "g5commit:d2963a5a754122fdde6485529bfc7a9f81f93d6f48bdd924d69d112804cf2653",
+            "commitment_scope": "gate5:GAME_REQUEST:v01",
+            "commitment_version": "v0.1",
+            "key_id": "4edf83cd4a35ca44babe405746ae8fb8abac314bff565c4bfc4480fd2e9462b3",
+            "manifest_hash": "a01891df53d5d8ce87c9249ef55abb1ba5c8fcb251e0d758fdd2c61ea64a6907",
+            "owner_root_id": "root:radik:customer",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "de790c6ec8f51121712eb8d41b56a2704dd12e55101e42ee99fb13f3a3e753b1",
+            "commitment_id": "g5commit:d2963a5a754122fdde6485529bfc7a9f81f93d6f48bdd924d69d112804cf2653",
+            "key_id": "4edf83cd4a35ca44babe405746ae8fb8abac314bff565c4bfc4480fd2e9462b3",
+            "owner_root_id": "root:radik:customer",
+            "signature_hex": "b89cf05ddf00ddc77b772f80318d4b6ae67ac18a6d7e66860a8b83c551b3d646715e1bf4344cb3f0a9ec013c583af3b7819cfdc08f7b009a75c0fb39d076f104",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "bank_key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "deadline": 1797070983,
+            "evidence": null,
+            "issued_at": 1797070923,
+            "nonce": "f993f6a419c155b25e7811a2b07eff51fb98dd75cb5e3e009f4bcc9ea0a24911",
+            "op": "RECONCILE",
+            "order": {
+              "amount_minor": 2400,
+              "bank": "root:radik:game_bank",
+              "confirmed_at": 1797070920,
+              "consumed_work_ref": "work_results:c6a96feef543e02bc6385615c560108fd5fe50d89cee9805c7ac9f4f0e698301",
+              "currency": "GAME_EUR",
+              "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+              "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+              "intent_id": "gameintent:1750ff07754941d6aa16ca71cd774145",
+              "item": "margherita",
+              "offer_body_sha256": "55fbcf7d6649ec1d85827ba84fa4dab06500f5d432babfe8f7c9f4385074813f",
+              "offer_pointer_ref": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+              "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+              "payee": "root:radik:pizzeria",
+              "payer": "root:radik:customer",
+              "quantity": 2,
+              "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8",
+              "valid_until": 1797070980,
+              "version": "green.game_order.v01"
+            },
+            "payer": "root:radik:customer",
+            "policy_sha256": "a01891df53d5d8ce87c9249ef55abb1ba5c8fcb251e0d758fdd2c61ea64a6907",
+            "recipient": "root:radik:game_bank",
+            "request_id": "gamerequest:05096ee13865034c8a162108182a04e8eef6e79544c63dec7d56cfa6c138b09f",
+            "version": "green.game_request.v01"
+          }
+        },
+        "request_id": "gamerequest:05096ee13865034c8a162108182a04e8eef6e79544c63dec7d56cfa6c138b09f",
+        "request_sha256": "d846f5675cda1f3573e9a2b9a356a4217a27eaeee4b5dd08590d4426c195844f",
+        "response": {
+          "commitment": {
+            "artifact_hash": "8ffa67f6fab1617b1688f221879fb2714a7d32cddb39f8f8b6342d6b0b9702dd",
+            "commitment_id": "g5commit:fd09036e26d56e44f878bdd20578c76ce426d3f49e0c627afe14991a4231c155",
+            "commitment_scope": "gate5:GAME_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "manifest_hash": "a01891df53d5d8ce87c9249ef55abb1ba5c8fcb251e0d758fdd2c61ea64a6907",
+            "owner_root_id": "root:radik:game_bank",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "e9d2abb903cc61467bfe956b56a0579af64c725e1f4e277ed9843ed89f9730a4",
+            "commitment_id": "g5commit:fd09036e26d56e44f878bdd20578c76ce426d3f49e0c627afe14991a4231c155",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "owner_root_id": "root:radik:game_bank",
+            "signature_hex": "cec8680aedbec6ae8d6506c093c101f23bf3fc9826d3ab8bbf77d3e9b69fff9b2110355a2e89664c3b9e68a55d70fdb9ff9903ad5f145ea18884cef48c507d07",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "bank": "root:radik:game_bank",
+            "duplicate": true,
+            "epoch": 2,
+            "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+            "reason": null,
+            "receipt": {
+              "commitment": {
+                "artifact_hash": "9fca102b7b7e2bace9db39f53eadf5fa495e4e3ff97bcd8d9f0b560c0e34d02d",
+                "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+                "commitment_scope": "gate5:GAME_RECEIPT:v01",
+                "commitment_version": "v0.1",
+                "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+                "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+                "owner_root_id": "root:radik:game_bank",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "commitment_hash": "4c62cbed88b105ed418fde91ddf6ec9a21c759316e1dbd606968e1373cb0307c",
+                "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+                "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+                "owner_root_id": "root:radik:game_bank",
+                "signature_hex": "c60d73114f3431f65d71044e6035b78e9bc4f0465117e7a42c74b01c1667b6fc3adc7e8489652e3fb3ec061fd6e7f275507869f5fbdbb64cbd2edd4c2ba61003",
+                "signature_version": "v0.1",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "value": {
+                "amount_minor": 2400,
+                "balance_after_minor": 600,
+                "balance_before_minor": 3000,
+                "bank": "root:radik:game_bank",
+                "consumed_work_ref": "work_results:c6a96feef543e02bc6385615c560108fd5fe50d89cee9805c7ac9f4f0e698301",
+                "currency": "GAME_EUR",
+                "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+                "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+                "effect_core_sha256": "c6544c0f61d53a187d4d93c8bc8949c9dfbd181d715e4ed43b3464aa147cf150",
+                "fulfillment": false,
+                "native_proof_sha256": "8bbb6f4b13fba0fd77a03f32947102e89a231a0b216764aae60a8a868d80adef",
+                "native_receipt_ref": "effect_receipt_v01:9d8bac113b1b6cebb835f5ee6e9858e75aa7b5b008afc895788a48a34aa3bfdc",
+                "offer_body_sha256": "55fbcf7d6649ec1d85827ba84fa4dab06500f5d432babfe8f7c9f4385074813f",
+                "offer_pointer_ref": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+                "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+                "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+                "packet_ref": "acp_v02:1c968c32785c5c32841d24df6b3bb954e06ecde7b1fcef56da8b7043a57f52e4",
+                "payee": "root:radik:pizzeria",
+                "payer": "root:radik:customer",
+                "reason": "SUFFICIENT_GAME_FUNDS",
+                "receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+                "root_decision_ref": "233c34aa94f4b199aa62abf754f6cdf416bd07983cbcd1e03f8ddf36c85eb5d7",
+                "simulated": true,
+                "state": "POSTED",
+                "version": "green.game_receipt.v01"
+              }
+            },
+            "recipient": "root:radik:customer",
+            "request_ref": "gamerequest:05096ee13865034c8a162108182a04e8eef6e79544c63dec7d56cfa6c138b09f",
+            "state": "POSTED",
+            "version": "green.game_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "POST",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "request": null,
+        "request_id": "gamerequest:9b09d0fd4fb1329634bd2de9c06e684a17bd983ce223745a947e28ee6107a8cb",
+        "request_sha256": "aa5cc7940507447c9c9172e649e14144da042aca9297fec7bff03b54d2b40167",
+        "response": {
+          "commitment": {
+            "artifact_hash": "d8c9a071631d1f41e5502a0ae66fee0756f9cee27ac6200edbcdec8b7462abfc",
+            "commitment_id": "g5commit:4b8370b5627dd5e9c424c10d7963c0a4d4f5da8e8d80378301e99ffbab7f5982",
+            "commitment_scope": "gate5:GAME_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "manifest_hash": "a01891df53d5d8ce87c9249ef55abb1ba5c8fcb251e0d758fdd2c61ea64a6907",
+            "owner_root_id": "root:radik:game_bank",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "cc1d0a921de0773fc2e1217335e095880b839e475c3e04e7ca22d7474c2e6fa4",
+            "commitment_id": "g5commit:4b8370b5627dd5e9c424c10d7963c0a4d4f5da8e8d80378301e99ffbab7f5982",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "owner_root_id": "root:radik:game_bank",
+            "signature_hex": "a5d22f7236dae83eb97d675f9ae48897bc32168bd1e6096438095410536ff58567c9300ea873afaec6439cfd8f944feb74d910499779d822a10c355aa9a8f40b",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "bank": "root:radik:game_bank",
+            "duplicate": true,
+            "epoch": 2,
+            "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+            "reason": null,
+            "receipt": {
+              "commitment": {
+                "artifact_hash": "9fca102b7b7e2bace9db39f53eadf5fa495e4e3ff97bcd8d9f0b560c0e34d02d",
+                "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+                "commitment_scope": "gate5:GAME_RECEIPT:v01",
+                "commitment_version": "v0.1",
+                "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+                "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+                "owner_root_id": "root:radik:game_bank",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "commitment_hash": "4c62cbed88b105ed418fde91ddf6ec9a21c759316e1dbd606968e1373cb0307c",
+                "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+                "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+                "owner_root_id": "root:radik:game_bank",
+                "signature_hex": "c60d73114f3431f65d71044e6035b78e9bc4f0465117e7a42c74b01c1667b6fc3adc7e8489652e3fb3ec061fd6e7f275507869f5fbdbb64cbd2edd4c2ba61003",
+                "signature_version": "v0.1",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "value": {
+                "amount_minor": 2400,
+                "balance_after_minor": 600,
+                "balance_before_minor": 3000,
+                "bank": "root:radik:game_bank",
+                "consumed_work_ref": "work_results:c6a96feef543e02bc6385615c560108fd5fe50d89cee9805c7ac9f4f0e698301",
+                "currency": "GAME_EUR",
+                "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+                "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+                "effect_core_sha256": "c6544c0f61d53a187d4d93c8bc8949c9dfbd181d715e4ed43b3464aa147cf150",
+                "fulfillment": false,
+                "native_proof_sha256": "8bbb6f4b13fba0fd77a03f32947102e89a231a0b216764aae60a8a868d80adef",
+                "native_receipt_ref": "effect_receipt_v01:9d8bac113b1b6cebb835f5ee6e9858e75aa7b5b008afc895788a48a34aa3bfdc",
+                "offer_body_sha256": "55fbcf7d6649ec1d85827ba84fa4dab06500f5d432babfe8f7c9f4385074813f",
+                "offer_pointer_ref": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+                "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+                "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+                "packet_ref": "acp_v02:1c968c32785c5c32841d24df6b3bb954e06ecde7b1fcef56da8b7043a57f52e4",
+                "payee": "root:radik:pizzeria",
+                "payer": "root:radik:customer",
+                "reason": "SUFFICIENT_GAME_FUNDS",
+                "receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+                "root_decision_ref": "233c34aa94f4b199aa62abf754f6cdf416bd07983cbcd1e03f8ddf36c85eb5d7",
+                "simulated": true,
+                "state": "POSTED",
+                "version": "green.game_receipt.v01"
+              }
+            },
+            "recipient": "root:radik:customer",
+            "request_ref": "gamerequest:9b09d0fd4fb1329634bd2de9c06e684a17bd983ce223745a947e28ee6107a8cb",
+            "state": "POSTED",
+            "version": "green.game_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "POST",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "request": null,
+        "request_id": "gamerequest:37bc58e31c29a2aa7c7ad5c834b27987b5e0b73e52b11cc3c63fa20e9d90c2f0",
+        "request_sha256": "1443960dc765fec795ac3e47c56f18f8ba69082d86bb7c290b5fcc2070f0a63c",
+        "response": {
+          "commitment": {
+            "artifact_hash": "d6e1df5212e460c959941038f7fc96207c558f8bef4c18861e1cf4bc41655d01",
+            "commitment_id": "g5commit:40974bfa9c2e9cca3997e0c03aa9eca0e5eca1ad941ae340554a695841efa893",
+            "commitment_scope": "gate5:GAME_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "manifest_hash": "a01891df53d5d8ce87c9249ef55abb1ba5c8fcb251e0d758fdd2c61ea64a6907",
+            "owner_root_id": "root:radik:game_bank",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "ff2f0e681847c0f6eb930dde8e899d6516d1fa00bb52b07acde195a90d9e9c1a",
+            "commitment_id": "g5commit:40974bfa9c2e9cca3997e0c03aa9eca0e5eca1ad941ae340554a695841efa893",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "owner_root_id": "root:radik:game_bank",
+            "signature_hex": "7ae174ac25aea4805919b79ffeedda5433ef4a2d0970c25f0f325b33101ee6e2172c466663fc48f4375c001ed00406321263cf4cce557935641010a0dc576b0b",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "bank": "root:radik:game_bank",
+            "duplicate": false,
+            "epoch": 2,
+            "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+            "reason": "ORDER_ID_CONTENT_CONFLICT",
+            "receipt": null,
+            "recipient": "root:radik:customer",
+            "request_ref": "gamerequest:37bc58e31c29a2aa7c7ad5c834b27987b5e0b73e52b11cc3c63fa20e9d90c2f0",
+            "state": "REFUSED_ORDER_ID_CONFLICT",
+            "version": "green.game_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "POST",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "request": null,
+        "request_id": "gamerequest:e324e723ef0b412e905ad40bcffb3fe6e043c8686859cafdc6690d9ef3566884",
+        "request_sha256": "c9e331dbd872cc76aa08f590db0ccc8eb060efdd7c2d512badd451e69d22307d",
+        "response": {
+          "commitment": {
+            "artifact_hash": "6064f0492fce1ee64e9cdaee5dfa1f15b864f1bebdbee99fa7937578ac6bf22b",
+            "commitment_id": "g5commit:91a5c80f9506499851593c90b63cbe5c712f09e27b41631cdcc157d4a0d519ed",
+            "commitment_scope": "gate5:GAME_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "manifest_hash": "a01891df53d5d8ce87c9249ef55abb1ba5c8fcb251e0d758fdd2c61ea64a6907",
+            "owner_root_id": "root:radik:game_bank",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "3e3bdfb84d4145a03b8aeb713a6403d288a71939fc9fe61b423a19f0c27b6d79",
+            "commitment_id": "g5commit:91a5c80f9506499851593c90b63cbe5c712f09e27b41631cdcc157d4a0d519ed",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "owner_root_id": "root:radik:game_bank",
+            "signature_hex": "0218a6e776873db80a5753c6bcd4f5ee6d9c9a48e3d3a12c352d3ee9154e1c5a23097175682f1e67811d5d39770d953b18544773fcd81ba4e381c28074ed4501",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "bank": "root:radik:game_bank",
+            "duplicate": false,
+            "epoch": 2,
+            "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+            "reason": "ORDER_ID_CONTENT_CONFLICT",
+            "receipt": null,
+            "recipient": "root:radik:customer",
+            "request_ref": "gamerequest:e324e723ef0b412e905ad40bcffb3fe6e043c8686859cafdc6690d9ef3566884",
+            "state": "REFUSED_ORDER_ID_CONFLICT",
+            "version": "green.game_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "POST",
+        "order_id": "gameorder:7e6e46f58d69b84e361c8791da4b09a886fb6bb863ab6f2c7a54c1bcf715e167",
+        "request": null,
+        "request_id": "gamerequest:d6b33c3fa501127bf4c5f51aa59e7d7b019602a29e0614d9fcf7769d84852d82",
+        "request_sha256": "53a192c6d81ea715472f3bd403c635b9d76ebdb0a37379685588a1968b77d636",
+        "response": {
+          "commitment": {
+            "artifact_hash": "923ba4a2680e8af4f50c37532dd24b3fd7f7d81fa197f349a0eb94a4af091165",
+            "commitment_id": "g5commit:9c9f4b556984af9f38a7a15096d030f36962c3ff7c1d3e99a54296672a0a3714",
+            "commitment_scope": "gate5:GAME_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "manifest_hash": "a01891df53d5d8ce87c9249ef55abb1ba5c8fcb251e0d758fdd2c61ea64a6907",
+            "owner_root_id": "root:radik:game_bank",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "f89608b9dbd9b3d59c4a586cf12c1101a165586abe4671d73c367b4af74c315e",
+            "commitment_id": "g5commit:9c9f4b556984af9f38a7a15096d030f36962c3ff7c1d3e99a54296672a0a3714",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "owner_root_id": "root:radik:game_bank",
+            "signature_hex": "99c4037bb2c74fbfd27a2d2ca54534f997e6968e71cb492f419e5f277db5154394eef87dfd37f97671a8ebe3d97adde453df31c553d11123b5f3f567d565c509",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "bank": "root:radik:game_bank",
+            "duplicate": false,
+            "epoch": 2,
+            "order_id": "gameorder:7e6e46f58d69b84e361c8791da4b09a886fb6bb863ab6f2c7a54c1bcf715e167",
+            "reason": null,
+            "receipt": {
+              "commitment": {
+                "artifact_hash": "f05edc48ebd048c12d51ebd3f800c73b700191e1ced513672ce5a10b28560294",
+                "commitment_id": "g5commit:951dd0bc999fc2b12d8638f767b94448a7955d176202ade904c939794ed9c051",
+                "commitment_scope": "gate5:GAME_RECEIPT:v01",
+                "commitment_version": "v0.1",
+                "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+                "manifest_hash": "b01e8ff41e17851a42f9526ae5bf07efb1bb2b86d37385a11f99cc470049edd9",
+                "owner_root_id": "root:radik:game_bank",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "commitment_hash": "26c49829e83d8351a8ae5ac0c5b958d5b382789cb06112c0f4ff7bcf1e7ae292",
+                "commitment_id": "g5commit:951dd0bc999fc2b12d8638f767b94448a7955d176202ade904c939794ed9c051",
+                "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+                "owner_root_id": "root:radik:game_bank",
+                "signature_hex": "605adec4b438da06f4796d33dcfc6a59b1ede933ac86f4ed3b2a0922f2f8848e73e01b772bec965895799ced24ed53de97cfa4645fa03e7cebd4f0b84afd5f09",
+                "signature_version": "v0.1",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "value": {
+                "amount_minor": 3000,
+                "balance_after_minor": 600,
+                "balance_before_minor": 600,
+                "bank": "root:radik:game_bank",
+                "consumed_work_ref": "work_results:32431e9bf977392d6e844ea5a8fbf3fd3c4e39a69d3b373a94fc34eac06a8f0c",
+                "currency": "GAME_EUR",
+                "draft_id": "draft:64a60b95877049eea161e32fb3f163fdcf92fe9e2d0e21d8f6dfff24506716f9",
+                "draft_sha256": "0b92e2e70901ece239a73c22a81cbd1a732d076ef55516fcd4aea8c779032c95",
+                "effect_core_sha256": null,
+                "fulfillment": false,
+                "native_proof_sha256": null,
+                "native_receipt_ref": null,
+                "offer_body_sha256": "92a4b8f47e893c39342c28d7a97317c935c4d23144707d819ecb67ccf7a3671a",
+                "offer_pointer_ref": "g5pointer:261466294a7c5e0d425344fb0cce0f8cbe07e1fad0ec274209524f3699866640",
+                "order_id": "gameorder:7e6e46f58d69b84e361c8791da4b09a886fb6bb863ab6f2c7a54c1bcf715e167",
+                "order_sha256": "b01e8ff41e17851a42f9526ae5bf07efb1bb2b86d37385a11f99cc470049edd9",
+                "packet_ref": null,
+                "payee": "root:radik:pizzeria",
+                "payer": "root:radik:customer",
+                "reason": "INSUFFICIENT_GAME_FUNDS",
+                "receipt_id": "gamereceipt:11e5ae54cbaec0b4e97f0517d2340ff0b1fb7d17e25ec89bca19c55e0427c55f",
+                "root_decision_ref": "a978b702f4af67478f7ecb22face9adc56acc4fd77da12bc4d47073bd0e9f101",
+                "simulated": true,
+                "state": "REFUSED",
+                "version": "green.game_receipt.v01"
+              }
+            },
+            "recipient": "root:radik:customer",
+            "request_ref": "gamerequest:d6b33c3fa501127bf4c5f51aa59e7d7b019602a29e0614d9fcf7769d84852d82",
+            "state": "REFUSED",
+            "version": "green.game_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "CLOSE",
+        "order_id": null,
+        "request": null,
+        "request_id": "gamerequest:910f7fde0cc55b95d4c570af690fb70aff4fee6bf7a042ab094b38fb07631139",
+        "request_sha256": "76e2d21ccc36934ade6e4ef3b80fa2b63c14f3cfe70cfa9bd98a166632f5864a",
+        "response": {
+          "commitment": {
+            "artifact_hash": "42a37f72fbe862f60eee5c4b9fb8f7f34c21805ca9e99e7c34e59bbd2140cefa",
+            "commitment_id": "g5commit:7dbf3bb2276055443a377fc715035c1490dc05ae55ef933a3993b6325b46fd94",
+            "commitment_scope": "gate5:GAME_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "manifest_hash": "a01891df53d5d8ce87c9249ef55abb1ba5c8fcb251e0d758fdd2c61ea64a6907",
+            "owner_root_id": "root:radik:game_bank",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "67057715491f6631999d2d7330d7226be0e4899b0e750211a4f8323154cc8eba",
+            "commitment_id": "g5commit:7dbf3bb2276055443a377fc715035c1490dc05ae55ef933a3993b6325b46fd94",
+            "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+            "owner_root_id": "root:radik:game_bank",
+            "signature_hex": "08bfa8e384902ec6b900a4e047594d812cc6f9ac69328a5ed01e75edb80c764834d54edaa8db9b191ece6544242771505e86996733e91b8eb1b95f044603ce07",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "bank": "root:radik:game_bank",
+            "duplicate": false,
+            "epoch": 2,
+            "order_id": null,
+            "reason": null,
+            "receipt": null,
+            "recipient": "root:radik:customer",
+            "request_ref": "gamerequest:910f7fde0cc55b95d4c570af690fb70aff4fee6bf7a042ab094b38fb07631139",
+            "state": "CLOSED",
+            "version": "green.game_response.v01"
+          }
+        }
+      }
+    ],
+    "receipt": {
+      "commitment": {
+        "artifact_hash": "9fca102b7b7e2bace9db39f53eadf5fa495e4e3ff97bcd8d9f0b560c0e34d02d",
+        "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+        "commitment_scope": "gate5:GAME_RECEIPT:v01",
+        "commitment_version": "v0.1",
+        "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+        "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "owner_root_id": "root:radik:game_bank",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "signature": {
+        "algorithm": "Ed25519",
+        "commitment_hash": "4c62cbed88b105ed418fde91ddf6ec9a21c759316e1dbd606968e1373cb0307c",
+        "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+        "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+        "owner_root_id": "root:radik:game_bank",
+        "signature_hex": "c60d73114f3431f65d71044e6035b78e9bc4f0465117e7a42c74b01c1667b6fc3adc7e8489652e3fb3ec061fd6e7f275507869f5fbdbb64cbd2edd4c2ba61003",
+        "signature_version": "v0.1",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "value": {
+        "amount_minor": 2400,
+        "balance_after_minor": 600,
+        "balance_before_minor": 3000,
+        "bank": "root:radik:game_bank",
+        "consumed_work_ref": "work_results:c6a96feef543e02bc6385615c560108fd5fe50d89cee9805c7ac9f4f0e698301",
+        "currency": "GAME_EUR",
+        "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+        "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+        "effect_core_sha256": "c6544c0f61d53a187d4d93c8bc8949c9dfbd181d715e4ed43b3464aa147cf150",
+        "fulfillment": false,
+        "native_proof_sha256": "8bbb6f4b13fba0fd77a03f32947102e89a231a0b216764aae60a8a868d80adef",
+        "native_receipt_ref": "effect_receipt_v01:9d8bac113b1b6cebb835f5ee6e9858e75aa7b5b008afc895788a48a34aa3bfdc",
+        "offer_body_sha256": "55fbcf7d6649ec1d85827ba84fa4dab06500f5d432babfe8f7c9f4385074813f",
+        "offer_pointer_ref": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "packet_ref": "acp_v02:1c968c32785c5c32841d24df6b3bb954e06ecde7b1fcef56da8b7043a57f52e4",
+        "payee": "root:radik:pizzeria",
+        "payer": "root:radik:customer",
+        "reason": "SUFFICIENT_GAME_FUNDS",
+        "receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "root_decision_ref": "233c34aa94f4b199aa62abf754f6cdf416bd07983cbcd1e03f8ddf36c85eb5d7",
+        "simulated": true,
+        "state": "POSTED",
+        "version": "green.game_receipt.v01"
+      }
+    }
+  },
+  "drs": {
+    "authority_boundary": {
+      "drs_hit_is_authority": false,
+      "drs_record_is_truth": false,
+      "drs_reuse_candidate_is_action_permission": false,
+      "freshness_is_final_authority": false,
+      "local_file_backed_drs_is_production_drs": false,
+      "resolver_called_connectors": false,
+      "resolver_called_gemini": false,
+      "resolver_called_network": false,
+      "resolver_mutated_manifest": false,
+      "resolver_mutated_transition_matrix": false,
+      "root_final_authority_preserved": true
+    },
+    "blocked_count": 0,
+    "candidate_count": 1,
+    "candidates": [
+      {
+        "action_permission_granted": false,
+        "blocked": false,
+        "candidate_id": "candidate:g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+        "changed_worldstate": false,
+        "conflicting_provenance": false,
+        "deadend_pressure": false,
+        "direct_reuse_allowed": false,
+        "domain": "GREEN_GAME_MENU_DISCOVERY",
+        "match_reasons": [
+          "domain_exact_match",
+          "explicit_content_key_match",
+          "controlled_token_overlap"
+        ],
+        "match_score": 1.0,
+        "poisoning_pressure": false,
+        "quarantine_pressure": false,
+        "reason_codes": [
+          "candidate_only_root_review_required",
+          "root_review_required_before_reuse_affects_final_output"
+        ],
+        "record_id": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+        "review_required": true,
+        "stale": false
+      }
+    ],
+    "counters": {
+      "action_permission_granted_count": 0,
+      "candidates_returned_count": 1,
+      "changed_worldstate_reuse_blocked_count": 0,
+      "conflicting_provenance_blocked_count": 0,
+      "direct_reuse_allowed_count": 0,
+      "duplicate_poisoning_records_seen_count": 0,
+      "external_drs_used_count": 0,
+      "gemini_used_count": 0,
+      "manifest_mutation_count": 0,
+      "network_used_count": 0,
+      "poisoning_pressure_authority_claimed_count": 0,
+      "production_drs_used_count": 0,
+      "quarantine_reuse_blocked_count": 0,
+      "root_review_required_count": 1,
+      "stale_record_reuse_blocked_count": 0,
+      "transition_matrix_mutation_count": 0
+    },
+    "direct_reuse_allowed_count": 0,
+    "query_id": "query:game_menu02:1",
+    "reason_codes": [
+      "candidate_only_root_review_required",
+      "root_review_required_before_reuse_affects_final_output"
+    ],
+    "review_required_count": 1,
+    "root_review_required": true
+  },
+  "events": [
+    {
+      "at_ns": 4137286492015208,
+      "elapsed_ms": 0,
+      "event": "process_started",
+      "role": "pizzeria",
+      "seq": 1
+    },
+    {
+      "at_ns": 4137286495027041,
+      "elapsed_ms": 3,
+      "event": "process_started",
+      "role": "customer",
+      "seq": 2
+    },
+    {
+      "at_ns": 4137286498023083,
+      "elapsed_ms": 6,
+      "event": "process_started",
+      "role": "drs",
+      "seq": 3
+    },
+    {
+      "at_ns": 4137286500899541,
+      "elapsed_ms": 8,
+      "event": "process_started",
+      "role": "bank1",
+      "seq": 4
+    },
+    {
+      "at_ns": 4137286504789708,
+      "elapsed_ms": 12,
+      "event": "process_started",
+      "role": "kitchen1",
+      "seq": 5
+    },
+    {
+      "at_ns": 4137289397656250,
+      "elapsed_ms": 2905,
+      "event": "PUBLIC_KEYS",
+      "role": "customer",
+      "seq": 6
+    },
+    {
+      "at_ns": 4137289397777416,
+      "elapsed_ms": 2905,
+      "event": "PUBLIC_KEYS",
+      "role": "drs",
+      "seq": 7
+    },
+    {
+      "at_ns": 4137289398573291,
+      "elapsed_ms": 2906,
+      "event": "PUBLIC_KEYS",
+      "role": "bank1",
+      "seq": 8
+    },
+    {
+      "at_ns": 4137289398888458,
+      "elapsed_ms": 2906,
+      "event": "PUBLIC_KEYS",
+      "role": "kitchen1",
+      "seq": 9
+    },
+    {
+      "at_ns": 4137289399153916,
+      "elapsed_ms": 2907,
+      "event": "PUBLIC_KEYS",
+      "role": "pizzeria",
+      "seq": 10
+    },
+    {
+      "at_ns": 4137289408399041,
+      "elapsed_ms": 2916,
+      "event": "READY",
+      "role": "bank1",
+      "seq": 11
+    },
+    {
+      "at_ns": 4137289420740333,
+      "elapsed_ms": 2928,
+      "event": "READY",
+      "role": "kitchen1",
+      "seq": 12
+    },
+    {
+      "at_ns": 4137289422520250,
+      "elapsed_ms": 2930,
+      "event": "READY",
+      "role": "drs",
+      "seq": 13
+    },
+    {
+      "at_ns": 4137289691642208,
+      "elapsed_ms": 3199,
+      "event": "READY",
+      "role": "pizzeria",
+      "seq": 14
+    },
+    {
+      "at_ns": 4137290063720583,
+      "elapsed_ms": 3571,
+      "event": "DRAFT_READY",
+      "role": "customer",
+      "seq": 15
+    },
+    {
+      "at_ns": 4137291292275458,
+      "elapsed_ms": 4800,
+      "event": "ACK_CUT",
+      "role": "bank1",
+      "seq": 16
+    },
+    {
+      "at_ns": 4137291293927041,
+      "elapsed_ms": 4801,
+      "event": "DONE",
+      "role": "bank1",
+      "seq": 17
+    },
+    {
+      "at_ns": 4137291294606416,
+      "elapsed_ms": 4802,
+      "event": "DELIVERY_UNKNOWN",
+      "role": "customer",
+      "seq": 18
+    },
+    {
+      "at_ns": 4137291449505791,
+      "elapsed_ms": 4957,
+      "event": "process_started",
+      "role": "bank2",
+      "seq": 19
+    },
+    {
+      "at_ns": 4137291449762291,
+      "elapsed_ms": 4957,
+      "event": "PROCESS_EOF",
+      "role": "bank1",
+      "seq": 20
+    },
+    {
+      "at_ns": 4137292913654583,
+      "elapsed_ms": 6421,
+      "event": "PUBLIC_KEYS",
+      "role": "bank2",
+      "seq": 21
+    },
+    {
+      "at_ns": 4137292920133250,
+      "elapsed_ms": 6428,
+      "event": "READY",
+      "role": "bank2",
+      "seq": 22
+    },
+    {
+      "at_ns": 4137293007054875,
+      "elapsed_ms": 6515,
+      "event": "RECEIPT_ACCEPTED",
+      "role": "customer",
+      "seq": 23
+    },
+    {
+      "at_ns": 4137293855306125,
+      "elapsed_ms": 7363,
+      "event": "KITCHEN_ACK_CUT",
+      "role": "kitchen1",
+      "seq": 24
+    },
+    {
+      "at_ns": 4137293856903125,
+      "elapsed_ms": 7364,
+      "event": "DONE",
+      "role": "kitchen1",
+      "seq": 25
+    },
+    {
+      "at_ns": 4137293857696166,
+      "elapsed_ms": 7365,
+      "event": "KITCHEN_DELIVERY_UNKNOWN",
+      "role": "customer",
+      "seq": 26
+    },
+    {
+      "at_ns": 4137296847017000,
+      "elapsed_ms": 10355,
+      "event": "process_started",
+      "role": "kitchen2",
+      "seq": 27
+    },
+    {
+      "at_ns": 4137296847329541,
+      "elapsed_ms": 10355,
+      "event": "PROCESS_EOF",
+      "role": "kitchen1",
+      "seq": 28
+    },
+    {
+      "at_ns": 4137298229576125,
+      "elapsed_ms": 11737,
+      "event": "PUBLIC_KEYS",
+      "role": "kitchen2",
+      "seq": 29
+    },
+    {
+      "at_ns": 4137298241618208,
+      "elapsed_ms": 11749,
+      "event": "READY",
+      "role": "kitchen2",
+      "seq": 30
+    },
+    {
+      "at_ns": 4137298303632250,
+      "elapsed_ms": 11811,
+      "event": "KITCHEN_RECEIPT_ACCEPTED",
+      "role": "customer",
+      "seq": 31
+    },
+    {
+      "at_ns": 4137298871097458,
+      "elapsed_ms": 12379,
+      "event": "DRAFT_READY",
+      "role": "customer",
+      "seq": 32
+    },
+    {
+      "at_ns": 4137299261805500,
+      "elapsed_ms": 12769,
+      "event": "RECEIPT_ACCEPTED",
+      "role": "customer",
+      "seq": 33
+    },
+    {
+      "at_ns": 4137299273366291,
+      "elapsed_ms": 12781,
+      "event": "KITCHEN_REFUSED",
+      "role": "customer",
+      "seq": 34
+    },
+    {
+      "at_ns": 4137299276597083,
+      "elapsed_ms": 12784,
+      "event": "DONE",
+      "role": "bank2",
+      "seq": 35
+    },
+    {
+      "at_ns": 4137299292941083,
+      "elapsed_ms": 12800,
+      "event": "SESSION_CLOSED",
+      "role": "pizzeria",
+      "seq": 36
+    },
+    {
+      "at_ns": 4137299293850541,
+      "elapsed_ms": 12801,
+      "event": "DONE",
+      "role": "pizzeria",
+      "seq": 37
+    },
+    {
+      "at_ns": 4137299298631416,
+      "elapsed_ms": 12806,
+      "event": "DONE",
+      "role": "customer",
+      "seq": 38
+    },
+    {
+      "at_ns": 4137299298933125,
+      "elapsed_ms": 12806,
+      "event": "DONE",
+      "role": "kitchen2",
+      "seq": 39
+    },
+    {
+      "at_ns": 4137299299966916,
+      "elapsed_ms": 12807,
+      "event": "DONE",
+      "role": "drs",
+      "seq": 40
+    },
+    {
+      "at_ns": 4137299356564833,
+      "elapsed_ms": 12864,
+      "event": "game_finished",
+      "role": null,
+      "seq": 41
+    }
+  ],
+  "history": {
+    "after": {
+      "bank": "244278812a64244040377ef2373f9a9718925cf8d0a3f27d282aefb1fd778788",
+      "kitchen": "374b681cf281b00db14e55b9134d3fab7f70068c59686513fcab2a7cd4818e75"
+    },
+    "bank": {
+      "after_durable_commit": true,
+      "consumer_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "decision": "ACCEPT",
+      "execution": "PASS",
+      "executor_starts": 1,
+      "native_receipt_ref": "effect_receipt_v01:9d8bac113b1b6cebb835f5ee6e9858e75aa7b5b008afc895788a48a34aa3bfdc",
+      "operation": "RECONCILE",
+      "original_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+      "original_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "packet_ref": "acp_v02:1c968c32785c5c32841d24df6b3bb954e06ecde7b1fcef56da8b7043a57f52e4",
+      "processes": [
+        {
+          "capabilities": [
+            "GAME_BANK_DEBIT",
+            "READ_GAME_OUTCOME"
+          ],
+          "epoch": 1,
+          "issued_at": 1797070919,
+          "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+          "process_id": 90802,
+          "valid_until": 1797071219
+        },
+        {
+          "capabilities": [
+            "GAME_BANK_DEBIT",
+            "READ_GAME_OUTCOME"
+          ],
+          "epoch": 2,
+          "issued_at": 1797070923,
+          "key_id": "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d",
+          "process_id": 90806,
+          "valid_until": 1797071223
+        }
+      ],
+      "recovered_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "request_id": "gamerequest:05096ee13865034c8a162108182a04e8eef6e79544c63dec7d56cfa6c138b09f",
+      "response_sent": false,
+      "root": "root:radik:game_bank",
+      "root_decision_ref": "233c34aa94f4b199aa62abf754f6cdf416bd07983cbcd1e03f8ddf36c85eb5d7",
+      "sequence": {
+        "accepted": 23,
+        "cut": 16,
+        "unknown": 18
+      }
+    },
+    "before": {
+      "bank": "244278812a64244040377ef2373f9a9718925cf8d0a3f27d282aefb1fd778788",
+      "kitchen": "374b681cf281b00db14e55b9134d3fab7f70068c59686513fcab2a7cd4818e75"
+    },
+    "build": "f184ecd64a8310d5b7b5cb71c356148aed15334a31faf1647f5db42251b64365",
+    "consumed_work_ref": "work_results:c6a96feef543e02bc6385615c560108fd5fe50d89cee9805c7ac9f4f0e698301",
+    "files": 1156,
+    "history": "PASS_FRESH_FULFILLMENT_READBACK",
+    "history_canonical_sha256": "ba3f630dc4789a3173b90d130f65aa8b11f19aa0e06d89bb70a008977f50305d",
+    "history_checks": {
+      "authority_restored": false,
+      "database_exact": true,
+      "new_debits": 0,
+      "new_kitchen_tickets": 0,
+      "new_orders": 0,
+      "new_work": 0,
+      "provider_calls": 0
+    },
+    "initial_minor": 3000,
+    "kitchen": {
+      "after_durable_commit": true,
+      "consumer_sha256": "7ea93d5a7956e016c8bf7a2e8edf54861ddd7571cf42152dcb3ae60aec94817c",
+      "decision": "ACCEPT",
+      "execution": "PASS",
+      "executor_starts": 1,
+      "native_receipt_ref": "effect_receipt_v01:ab9888eb3c50fcd5ee80af152d9ab8c7e813c2ba099ccfcf813ac20d25ab0f06",
+      "operation": "RECONCILE",
+      "original_receipt_id": "kitchenreceipt:a50b361dfe4caf532a2a6e1896b750b2156a226a2d82ba478b4192e9597b7101",
+      "original_sha256": "7ea93d5a7956e016c8bf7a2e8edf54861ddd7571cf42152dcb3ae60aec94817c",
+      "packet_ref": "acp_v02:e5d1217b6c7fdab7fdc42ad8f589e974af580fc8045876cefc60055999897846",
+      "processes": [
+        {
+          "capabilities": [
+            "ISSUE_SIMULATED_KITCHEN_TICKET",
+            "READ_KITCHEN_OUTCOME"
+          ],
+          "epoch": 1,
+          "issued_at": 1797070919,
+          "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+          "process_id": 90803,
+          "valid_until": 1797071219
+        },
+        {
+          "capabilities": [
+            "ISSUE_SIMULATED_KITCHEN_TICKET",
+            "READ_KITCHEN_OUTCOME"
+          ],
+          "epoch": 2,
+          "issued_at": 1797070928,
+          "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+          "process_id": 90847,
+          "valid_until": 1797071228
+        }
+      ],
+      "recovered_sha256": "7ea93d5a7956e016c8bf7a2e8edf54861ddd7571cf42152dcb3ae60aec94817c",
+      "request_id": "kitchenrequest:370bf6f42b355af205ffca56c6f881d9a23e5c0d4488cbef32ea50ec8962f108",
+      "response_sent": false,
+      "root": "root:radik:pizzeria",
+      "root_decision_ref": "9a0ebd003f8b78bb4c78d4680284db82bce700fdaa8fa94a83b72b9003018466",
+      "sequence": {
+        "accepted": 31,
+        "cut": 24,
+        "unknown": 26
+      }
+    },
+    "offer_pointer_ref": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+    "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+    "output": {
+      "amount_minor": 2400,
+      "bank_root": "root:radik:game_bank",
+      "currency": "GAME_EUR",
+      "item": "margherita",
+      "quantity": 2,
+      "source_revision": 1,
+      "state": "DRAFT_NOT_SUBMITTED",
+      "unit_price_minor": 1200
+    },
+    "processes": [
+      {
+        "exit_code": 0,
+        "group_closed": true,
+        "name": "bank1",
+        "pid": 90802,
+        "reaped": true
+      },
+      {
+        "exit_code": 0,
+        "group_closed": true,
+        "name": "kitchen1",
+        "pid": 90803,
+        "reaped": true
+      },
+      {
+        "exit_code": 0,
+        "group_closed": true,
+        "name": "pizzeria",
+        "pid": 90799,
+        "reaped": true
+      },
+      {
+        "exit_code": 0,
+        "group_closed": true,
+        "name": "customer",
+        "pid": 90800,
+        "reaped": true
+      },
+      {
+        "exit_code": 0,
+        "group_closed": true,
+        "name": "drs",
+        "pid": 90801,
+        "reaped": true
+      },
+      {
+        "exit_code": 0,
+        "group_closed": true,
+        "name": "bank2",
+        "pid": 90806,
+        "reaped": true
+      },
+      {
+        "exit_code": 0,
+        "group_closed": true,
+        "name": "kitchen2",
+        "pid": 90847,
+        "reaped": true
+      }
+    ],
+    "producer_work": "work_results:957f6086eae2be2b9e2fd2170746ee491d4d017c7b859a7cf52d06173cf6aa64",
+    "read_ms": 1797070932965,
+    "reader_pid": 90859,
+    "refs": {
+      "balance": 600,
+      "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "closure_sha256": "b3567454805d8f5f0b2a1f8026a13adab79f12ea093937cb047bbace469cc537",
+      "debits": 1,
+      "kitchen_receipt_sha256": "7ea93d5a7956e016c8bf7a2e8edf54861ddd7571cf42152dcb3ae60aec94817c",
+      "result_sha256": "bf0c69cf420ce0aa0894401e1f50c5139d4c29a1adc2ebd226a31590f8be8020",
+      "tickets": 1
+    },
+    "ticket_id": "kitchenticket:5c113ebd69dc9cd446f32e6d7ac4a25896b3b189d0c640a0b645434fc576b3e4",
+    "world": "gameshift:9eadfe179793463ba5293cac05544bc8"
+  },
+  "keys": {
+    "bank1": {
+      "algorithm": "Ed25519",
+      "key_ids": [
+        "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8"
+      ],
+      "key_set_id": "988bed8a3eb1aed516388be594b2fcd3797c15852a6d659de7f75b53079b742a",
+      "key_set_version": "v0.1",
+      "public_key_hexes": [
+        "5c8573cdda5fa8be19360aee817f30f9cdf463ccfbbecc733bbbca65994cb8fd"
+      ],
+      "root_ids": [
+        "root:radik:game_bank"
+      ]
+    },
+    "bank2": {
+      "algorithm": "Ed25519",
+      "key_ids": [
+        "c6f934f8cf88f4dc91a4fbcc9493e2141e3f8add9f706bfcedf675e98055654d"
+      ],
+      "key_set_id": "2533c7ff82ecbee79861a64780cb6961da3fe58ac5b6c15504c8742477f3411f",
+      "key_set_version": "v0.1",
+      "public_key_hexes": [
+        "657faf1fec6a3a75142754c407c012367f468e79199a7c278f66b4f709a12ce6"
+      ],
+      "root_ids": [
+        "root:radik:game_bank"
+      ]
+    },
+    "customer": {
+      "algorithm": "Ed25519",
+      "key_ids": [
+        "4edf83cd4a35ca44babe405746ae8fb8abac314bff565c4bfc4480fd2e9462b3"
+      ],
+      "key_set_id": "92c85be23f10565c8987f8cfa50f2bb5837c0d09539e7b4a130e2032c160d495",
+      "key_set_version": "v0.1",
+      "public_key_hexes": [
+        "1e562a41ed108b1aaa7a0353c57c5cbe4399766f3e387c80aa641e86bb7b6737"
+      ],
+      "root_ids": [
+        "root:radik:customer"
+      ]
+    },
+    "drs": {
+      "algorithm": "Ed25519",
+      "key_ids": [
+        "3c588382f547e3c4f6c9bd496bbcfbf9baae9c0493bab6b5cca26c4734e6a633"
+      ],
+      "key_set_id": "c20e377a2c23380f5b86245a08f141daa863aa1c948b04ac2d794eb874d58407",
+      "key_set_version": "v0.1",
+      "public_key_hexes": [
+        "46c0a16352181074982d2be866f4f364bf70dabad121f69857af6a7074c0b604"
+      ],
+      "root_ids": [
+        "root:green:game_discovery"
+      ]
+    },
+    "kitchen1": {
+      "algorithm": "Ed25519",
+      "key_ids": [
+        "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3"
+      ],
+      "key_set_id": "1df57e7f025209f7ee084ea30874502024f2fab5e6f7eb7773ce408133b03ee5",
+      "key_set_version": "v0.1",
+      "public_key_hexes": [
+        "dc53cafae3b19b42867a3be5372184eb1406bf13cbcd45b498a8a2a3dc0037a1"
+      ],
+      "root_ids": [
+        "root:radik:pizzeria"
+      ]
+    },
+    "kitchen2": {
+      "algorithm": "Ed25519",
+      "key_ids": [
+        "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912"
+      ],
+      "key_set_id": "4de4a9db7708c56bbeee11ef4db8e30d2120bc32ac4ce10299d7498a4d5ce5b2",
+      "key_set_version": "v0.1",
+      "public_key_hexes": [
+        "59f999d5e5b83d7587725f37925d55657915b47284d50d5ac9ba0e2b0950b37c"
+      ],
+      "root_ids": [
+        "root:radik:pizzeria"
+      ]
+    },
+    "pizzeria": {
+      "algorithm": "Ed25519",
+      "key_ids": [
+        "60926aeae4567cb6d1e034684d550e58bfeed7587ee05e104328d3af1db7fe99"
+      ],
+      "key_set_id": "8be08908ea467ed70ae23e2adbcc5bf2310ac3ab0b6a1590e3625d369285e087",
+      "key_set_version": "v0.1",
+      "public_key_hexes": [
+        "3995e7be26a70785a4c71aa2ef7d4b63d8f6c977dbaf2e9c37859cfcce3333c0"
+      ],
+      "root_ids": [
+        "root:radik:pizzeria"
+      ]
+    }
+  },
+  "kitchen": {
+    "customer": {
+      "commitment": {
+        "artifact_hash": "d11e14822c32d186807cbfb417704664ce42f62ba0b5d35b9f246760814cacce",
+        "commitment_id": "g5commit:d9ff5d79e1e6ba11f4bb5b7e0e535f409a0e1bbf939752bcc6c798b064e62efc",
+        "commitment_scope": "gate5:KITCHEN_RECEIPT:v01",
+        "commitment_version": "v0.1",
+        "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+        "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "owner_root_id": "root:radik:pizzeria",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "signature": {
+        "algorithm": "Ed25519",
+        "commitment_hash": "b0147c4b4eed168cf55cd87f07396e57f47dcd0bfc9355189cfbcddafa4495e6",
+        "commitment_id": "g5commit:d9ff5d79e1e6ba11f4bb5b7e0e535f409a0e1bbf939752bcc6c798b064e62efc",
+        "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+        "owner_root_id": "root:radik:pizzeria",
+        "signature_hex": "a397b00715155aae197e1fd134eed589a2c44ad15ed6a20fd316cb79ca8d64b97cbdb9bf19ac86119850d550933f9779fcb35e6a1830b847f9dd55093aff170d",
+        "signature_version": "v0.1",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "value": {
+        "amount_minor": 2400,
+        "bank_receipt_ref": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "cooking": false,
+        "currency": "GAME_EUR",
+        "delivery": false,
+        "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+        "effect_core_sha256": "f1eadae837b101446e6e4f6d98e1c6562c5f1b4e4899976abf8d4ab9aa8a8cd9",
+        "handover": false,
+        "item": "margherita",
+        "native_proof_sha256": "f2770c6f129a6380b34c2dfaf57490c52e5e82c60fd95742c37722efc8e4de9b",
+        "native_receipt_ref": "effect_receipt_v01:ab9888eb3c50fcd5ee80af152d9ab8c7e813c2ba099ccfcf813ac20d25ab0f06",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "packet_ref": "acp_v02:e5d1217b6c7fdab7fdc42ad8f589e974af580fc8045876cefc60055999897846",
+        "payee": "root:radik:pizzeria",
+        "payer": "root:radik:customer",
+        "quantity": 2,
+        "receipt_id": "kitchenreceipt:a50b361dfe4caf532a2a6e1896b750b2156a226a2d82ba478b4192e9597b7101",
+        "root_decision_ref": "9a0ebd003f8b78bb4c78d4680284db82bce700fdaa8fa94a83b72b9003018466",
+        "simulated": true,
+        "state": "TICKET_ISSUED",
+        "ticket_id": "kitchenticket:5c113ebd69dc9cd446f32e6d7ac4a25896b3b189d0c640a0b645434fc576b3e4",
+        "version": "green.kitchen_receipt.v01"
+      }
+    },
+    "cut": {
+      "after_durable_commit": true,
+      "counts": {
+        "reservations": 1,
+        "tickets": 1
+      },
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+      "receipt_sha256": "7ea93d5a7956e016c8bf7a2e8edf54861ddd7571cf42152dcb3ae60aec94817c",
+      "response_sent": false,
+      "ticket_id": "kitchenticket:5c113ebd69dc9cd446f32e6d7ac4a25896b3b189d0c640a0b645434fc576b3e4"
+    },
+    "history": {
+      "commitment": {
+        "artifact_hash": "d11e14822c32d186807cbfb417704664ce42f62ba0b5d35b9f246760814cacce",
+        "commitment_id": "g5commit:d9ff5d79e1e6ba11f4bb5b7e0e535f409a0e1bbf939752bcc6c798b064e62efc",
+        "commitment_scope": "gate5:KITCHEN_RECEIPT:v01",
+        "commitment_version": "v0.1",
+        "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+        "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "owner_root_id": "root:radik:pizzeria",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "signature": {
+        "algorithm": "Ed25519",
+        "commitment_hash": "b0147c4b4eed168cf55cd87f07396e57f47dcd0bfc9355189cfbcddafa4495e6",
+        "commitment_id": "g5commit:d9ff5d79e1e6ba11f4bb5b7e0e535f409a0e1bbf939752bcc6c798b064e62efc",
+        "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+        "owner_root_id": "root:radik:pizzeria",
+        "signature_hex": "a397b00715155aae197e1fd134eed589a2c44ad15ed6a20fd316cb79ca8d64b97cbdb9bf19ac86119850d550933f9779fcb35e6a1830b847f9dd55093aff170d",
+        "signature_version": "v0.1",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "value": {
+        "amount_minor": 2400,
+        "bank_receipt_ref": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "cooking": false,
+        "currency": "GAME_EUR",
+        "delivery": false,
+        "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+        "effect_core_sha256": "f1eadae837b101446e6e4f6d98e1c6562c5f1b4e4899976abf8d4ab9aa8a8cd9",
+        "handover": false,
+        "item": "margherita",
+        "native_proof_sha256": "f2770c6f129a6380b34c2dfaf57490c52e5e82c60fd95742c37722efc8e4de9b",
+        "native_receipt_ref": "effect_receipt_v01:ab9888eb3c50fcd5ee80af152d9ab8c7e813c2ba099ccfcf813ac20d25ab0f06",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "packet_ref": "acp_v02:e5d1217b6c7fdab7fdc42ad8f589e974af580fc8045876cefc60055999897846",
+        "payee": "root:radik:pizzeria",
+        "payer": "root:radik:customer",
+        "quantity": 2,
+        "receipt_id": "kitchenreceipt:a50b361dfe4caf532a2a6e1896b750b2156a226a2d82ba478b4192e9597b7101",
+        "root_decision_ref": "9a0ebd003f8b78bb4c78d4680284db82bce700fdaa8fa94a83b72b9003018466",
+        "simulated": true,
+        "state": "TICKET_ISSUED",
+        "ticket_id": "kitchenticket:5c113ebd69dc9cd446f32e6d7ac4a25896b3b189d0c640a0b645434fc576b3e4",
+        "version": "green.kitchen_receipt.v01"
+      }
+    },
+    "messages": [
+      {
+        "epoch": 1,
+        "op": "ACCEPT",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "request": null,
+        "request_id": "kitchenrequest:85fa40b9722ee451bb6c27dc174ec35ff7efd99846b1651159bcef9fef369eae",
+        "request_sha256": "a97ca15fe73e3f14171d877aa016e3ba9dc3f45b969e215418dc536807b11d98",
+        "response": null
+      },
+      {
+        "epoch": 2,
+        "op": "RECONCILE",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "request": {
+          "commitment": {
+            "artifact_hash": "a8388d6893d44260e341a3699cfaf6059534979da17ad58817a9896d7b1be1de",
+            "commitment_id": "g5commit:fd3f22bdb9a4221d1e3c48f56d43c1598569b417ed2e791828e6448401565f33",
+            "commitment_scope": "gate5:KITCHEN_REQUEST:v01",
+            "commitment_version": "v0.1",
+            "key_id": "4edf83cd4a35ca44babe405746ae8fb8abac314bff565c4bfc4480fd2e9462b3",
+            "manifest_hash": "2127dc0c31147c886c93fc5eba8cc38f0928af1206b44d97475ac552be9171b6",
+            "owner_root_id": "root:radik:customer",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "2d970749db1de3f7ea2f4f5dc15d8a6b6ea66b65241336ea8285b9f7d8c16c27",
+            "commitment_id": "g5commit:fd3f22bdb9a4221d1e3c48f56d43c1598569b417ed2e791828e6448401565f33",
+            "key_id": "4edf83cd4a35ca44babe405746ae8fb8abac314bff565c4bfc4480fd2e9462b3",
+            "owner_root_id": "root:radik:customer",
+            "signature_hex": "6a5bc4dd495c0b648df6e882c24f167e4db94b32533f4e94de374b96f1e526e6888bbe4805ccc7332cc72ce473c5b44d7a0b733ca3ab6cb4c8d81ea574960d07",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "bank_receipt": {
+              "commitment": {
+                "artifact_hash": "9fca102b7b7e2bace9db39f53eadf5fa495e4e3ff97bcd8d9f0b560c0e34d02d",
+                "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+                "commitment_scope": "gate5:GAME_RECEIPT:v01",
+                "commitment_version": "v0.1",
+                "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+                "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+                "owner_root_id": "root:radik:game_bank",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "commitment_hash": "4c62cbed88b105ed418fde91ddf6ec9a21c759316e1dbd606968e1373cb0307c",
+                "commitment_id": "g5commit:84e1381b7d659e45abbfc08173e7bbe471fce4a3265488f0f9b1c1f7978c81bc",
+                "key_id": "f92c08823934ddb3ccced94469cc439725b36e28139981ced0a51185887236b8",
+                "owner_root_id": "root:radik:game_bank",
+                "signature_hex": "c60d73114f3431f65d71044e6035b78e9bc4f0465117e7a42c74b01c1667b6fc3adc7e8489652e3fb3ec061fd6e7f275507869f5fbdbb64cbd2edd4c2ba61003",
+                "signature_version": "v0.1",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "value": {
+                "amount_minor": 2400,
+                "balance_after_minor": 600,
+                "balance_before_minor": 3000,
+                "bank": "root:radik:game_bank",
+                "consumed_work_ref": "work_results:c6a96feef543e02bc6385615c560108fd5fe50d89cee9805c7ac9f4f0e698301",
+                "currency": "GAME_EUR",
+                "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+                "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+                "effect_core_sha256": "c6544c0f61d53a187d4d93c8bc8949c9dfbd181d715e4ed43b3464aa147cf150",
+                "fulfillment": false,
+                "native_proof_sha256": "8bbb6f4b13fba0fd77a03f32947102e89a231a0b216764aae60a8a868d80adef",
+                "native_receipt_ref": "effect_receipt_v01:9d8bac113b1b6cebb835f5ee6e9858e75aa7b5b008afc895788a48a34aa3bfdc",
+                "offer_body_sha256": "55fbcf7d6649ec1d85827ba84fa4dab06500f5d432babfe8f7c9f4385074813f",
+                "offer_pointer_ref": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+                "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+                "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+                "packet_ref": "acp_v02:1c968c32785c5c32841d24df6b3bb954e06ecde7b1fcef56da8b7043a57f52e4",
+                "payee": "root:radik:pizzeria",
+                "payer": "root:radik:customer",
+                "reason": "SUFFICIENT_GAME_FUNDS",
+                "receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+                "root_decision_ref": "233c34aa94f4b199aa62abf754f6cdf416bd07983cbcd1e03f8ddf36c85eb5d7",
+                "simulated": true,
+                "state": "POSTED",
+                "version": "green.game_receipt.v01"
+              }
+            },
+            "deadline": 1797070988,
+            "issued_at": 1797070928,
+            "merchant_key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "nonce": "3e75c9f70753a827297097d74d68b7a14674879b3b0ff5f5cbdd8b1698b9e279",
+            "op": "RECONCILE",
+            "order": {
+              "amount_minor": 2400,
+              "bank": "root:radik:game_bank",
+              "confirmed_at": 1797070920,
+              "consumed_work_ref": "work_results:c6a96feef543e02bc6385615c560108fd5fe50d89cee9805c7ac9f4f0e698301",
+              "currency": "GAME_EUR",
+              "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+              "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+              "intent_id": "gameintent:1750ff07754941d6aa16ca71cd774145",
+              "item": "margherita",
+              "offer_body_sha256": "55fbcf7d6649ec1d85827ba84fa4dab06500f5d432babfe8f7c9f4385074813f",
+              "offer_pointer_ref": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+              "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+              "payee": "root:radik:pizzeria",
+              "payer": "root:radik:customer",
+              "quantity": 2,
+              "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8",
+              "valid_until": 1797070980,
+              "version": "green.game_order.v01"
+            },
+            "payer": "root:radik:customer",
+            "policy_sha256": "2127dc0c31147c886c93fc5eba8cc38f0928af1206b44d97475ac552be9171b6",
+            "recipient": "root:radik:pizzeria",
+            "request_id": "kitchenrequest:370bf6f42b355af205ffca56c6f881d9a23e5c0d4488cbef32ea50ec8962f108",
+            "source": null,
+            "version": "green.kitchen_request.v01"
+          }
+        },
+        "request_id": "kitchenrequest:370bf6f42b355af205ffca56c6f881d9a23e5c0d4488cbef32ea50ec8962f108",
+        "request_sha256": "99b523a269b99b9deca213c7a4c5bc3bbc5e26c9750f2be63b1fcb958af57e9d",
+        "response": {
+          "commitment": {
+            "artifact_hash": "5d5a596f02989362bdd8f2932df6ebda76a977fde172f051e31e134191cb0f87",
+            "commitment_id": "g5commit:23a8cd3a67813a12f702be90cdabc0537009a48793d670c5cc81870ba417b6fc",
+            "commitment_scope": "gate5:KITCHEN_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "manifest_hash": "2127dc0c31147c886c93fc5eba8cc38f0928af1206b44d97475ac552be9171b6",
+            "owner_root_id": "root:radik:pizzeria",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "664110ae61cd31546e9b87024c1728a3e1d4b896ca6c5126ecbb7c251848e35e",
+            "commitment_id": "g5commit:23a8cd3a67813a12f702be90cdabc0537009a48793d670c5cc81870ba417b6fc",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "owner_root_id": "root:radik:pizzeria",
+            "signature_hex": "2532824c9a82021ade82f21f15e5e38ecc7ce503b4098ba6112569757f2b2521ab2ac5353295247d67216e9d2b22abe6af4aacca29ec44ac926cc43b3044b501",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "duplicate": true,
+            "epoch": 2,
+            "merchant": "root:radik:pizzeria",
+            "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+            "reason": null,
+            "receipt": {
+              "commitment": {
+                "artifact_hash": "d11e14822c32d186807cbfb417704664ce42f62ba0b5d35b9f246760814cacce",
+                "commitment_id": "g5commit:d9ff5d79e1e6ba11f4bb5b7e0e535f409a0e1bbf939752bcc6c798b064e62efc",
+                "commitment_scope": "gate5:KITCHEN_RECEIPT:v01",
+                "commitment_version": "v0.1",
+                "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+                "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+                "owner_root_id": "root:radik:pizzeria",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "commitment_hash": "b0147c4b4eed168cf55cd87f07396e57f47dcd0bfc9355189cfbcddafa4495e6",
+                "commitment_id": "g5commit:d9ff5d79e1e6ba11f4bb5b7e0e535f409a0e1bbf939752bcc6c798b064e62efc",
+                "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+                "owner_root_id": "root:radik:pizzeria",
+                "signature_hex": "a397b00715155aae197e1fd134eed589a2c44ad15ed6a20fd316cb79ca8d64b97cbdb9bf19ac86119850d550933f9779fcb35e6a1830b847f9dd55093aff170d",
+                "signature_version": "v0.1",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "value": {
+                "amount_minor": 2400,
+                "bank_receipt_ref": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+                "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+                "cooking": false,
+                "currency": "GAME_EUR",
+                "delivery": false,
+                "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+                "effect_core_sha256": "f1eadae837b101446e6e4f6d98e1c6562c5f1b4e4899976abf8d4ab9aa8a8cd9",
+                "handover": false,
+                "item": "margherita",
+                "native_proof_sha256": "f2770c6f129a6380b34c2dfaf57490c52e5e82c60fd95742c37722efc8e4de9b",
+                "native_receipt_ref": "effect_receipt_v01:ab9888eb3c50fcd5ee80af152d9ab8c7e813c2ba099ccfcf813ac20d25ab0f06",
+                "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+                "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+                "packet_ref": "acp_v02:e5d1217b6c7fdab7fdc42ad8f589e974af580fc8045876cefc60055999897846",
+                "payee": "root:radik:pizzeria",
+                "payer": "root:radik:customer",
+                "quantity": 2,
+                "receipt_id": "kitchenreceipt:a50b361dfe4caf532a2a6e1896b750b2156a226a2d82ba478b4192e9597b7101",
+                "root_decision_ref": "9a0ebd003f8b78bb4c78d4680284db82bce700fdaa8fa94a83b72b9003018466",
+                "simulated": true,
+                "state": "TICKET_ISSUED",
+                "ticket_id": "kitchenticket:5c113ebd69dc9cd446f32e6d7ac4a25896b3b189d0c640a0b645434fc576b3e4",
+                "version": "green.kitchen_receipt.v01"
+              }
+            },
+            "recipient": "root:radik:customer",
+            "request_ref": "kitchenrequest:370bf6f42b355af205ffca56c6f881d9a23e5c0d4488cbef32ea50ec8962f108",
+            "state": "TICKET_ISSUED",
+            "version": "green.kitchen_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "ACCEPT",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "request": null,
+        "request_id": "kitchenrequest:a7a8b1e828e8bc2fc455d8f3043ba4ef16b583574d6a040bfb3086808098ec4d",
+        "request_sha256": "b831ac32dbc3434d43567c86be46b501baaec7f2182de2631103e809a33a71be",
+        "response": {
+          "commitment": {
+            "artifact_hash": "9925573b7a7e9f12294eec6f90b8841c5d56271133c08b7020cf1733c48ba2b9",
+            "commitment_id": "g5commit:1d32346d35d330925cbe00a5021746797da431b61423e9edfb0b381af4f767e5",
+            "commitment_scope": "gate5:KITCHEN_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "manifest_hash": "2127dc0c31147c886c93fc5eba8cc38f0928af1206b44d97475ac552be9171b6",
+            "owner_root_id": "root:radik:pizzeria",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "be04daa80e034c044e68b3c5add998b9c37013452355c5a8375edce00b49a172",
+            "commitment_id": "g5commit:1d32346d35d330925cbe00a5021746797da431b61423e9edfb0b381af4f767e5",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "owner_root_id": "root:radik:pizzeria",
+            "signature_hex": "536fca50798f2c1bd8f45fddc99cd8516c74aaf451ef3f27c2646564f2b1942c76dc5381fb922531011985e226879dcabb84e188cb3088f6cbcf7bb697e18b06",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "duplicate": true,
+            "epoch": 2,
+            "merchant": "root:radik:pizzeria",
+            "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+            "reason": null,
+            "receipt": {
+              "commitment": {
+                "artifact_hash": "d11e14822c32d186807cbfb417704664ce42f62ba0b5d35b9f246760814cacce",
+                "commitment_id": "g5commit:d9ff5d79e1e6ba11f4bb5b7e0e535f409a0e1bbf939752bcc6c798b064e62efc",
+                "commitment_scope": "gate5:KITCHEN_RECEIPT:v01",
+                "commitment_version": "v0.1",
+                "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+                "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+                "owner_root_id": "root:radik:pizzeria",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "commitment_hash": "b0147c4b4eed168cf55cd87f07396e57f47dcd0bfc9355189cfbcddafa4495e6",
+                "commitment_id": "g5commit:d9ff5d79e1e6ba11f4bb5b7e0e535f409a0e1bbf939752bcc6c798b064e62efc",
+                "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+                "owner_root_id": "root:radik:pizzeria",
+                "signature_hex": "a397b00715155aae197e1fd134eed589a2c44ad15ed6a20fd316cb79ca8d64b97cbdb9bf19ac86119850d550933f9779fcb35e6a1830b847f9dd55093aff170d",
+                "signature_version": "v0.1",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "value": {
+                "amount_minor": 2400,
+                "bank_receipt_ref": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+                "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+                "cooking": false,
+                "currency": "GAME_EUR",
+                "delivery": false,
+                "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+                "effect_core_sha256": "f1eadae837b101446e6e4f6d98e1c6562c5f1b4e4899976abf8d4ab9aa8a8cd9",
+                "handover": false,
+                "item": "margherita",
+                "native_proof_sha256": "f2770c6f129a6380b34c2dfaf57490c52e5e82c60fd95742c37722efc8e4de9b",
+                "native_receipt_ref": "effect_receipt_v01:ab9888eb3c50fcd5ee80af152d9ab8c7e813c2ba099ccfcf813ac20d25ab0f06",
+                "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+                "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+                "packet_ref": "acp_v02:e5d1217b6c7fdab7fdc42ad8f589e974af580fc8045876cefc60055999897846",
+                "payee": "root:radik:pizzeria",
+                "payer": "root:radik:customer",
+                "quantity": 2,
+                "receipt_id": "kitchenreceipt:a50b361dfe4caf532a2a6e1896b750b2156a226a2d82ba478b4192e9597b7101",
+                "root_decision_ref": "9a0ebd003f8b78bb4c78d4680284db82bce700fdaa8fa94a83b72b9003018466",
+                "simulated": true,
+                "state": "TICKET_ISSUED",
+                "ticket_id": "kitchenticket:5c113ebd69dc9cd446f32e6d7ac4a25896b3b189d0c640a0b645434fc576b3e4",
+                "version": "green.kitchen_receipt.v01"
+              }
+            },
+            "recipient": "root:radik:customer",
+            "request_ref": "kitchenrequest:a7a8b1e828e8bc2fc455d8f3043ba4ef16b583574d6a040bfb3086808098ec4d",
+            "state": "TICKET_ISSUED",
+            "version": "green.kitchen_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "ACCEPT",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "request": null,
+        "request_id": "kitchenrequest:1b711b38ba72f4e7309e5379564c22b6b4e86a17622777015a920e6c5fb6ae40",
+        "request_sha256": "5faaaea994ecf9d82c1d94ecb88a55c4c109ce9bb3c04e56d00b667c3ca912b8",
+        "response": {
+          "commitment": {
+            "artifact_hash": "540005f79471dac9fd5a43bb58f856f6c87c5ef18b0bb8dd40e912ead134eb44",
+            "commitment_id": "g5commit:5af6a2356c3195333dae0fc8df106d330f3779d70ee3a800185671e78fc30304",
+            "commitment_scope": "gate5:KITCHEN_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "manifest_hash": "2127dc0c31147c886c93fc5eba8cc38f0928af1206b44d97475ac552be9171b6",
+            "owner_root_id": "root:radik:pizzeria",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "e7152c3ad62733a611e62f98b868dcdba37e150e927922dd00dcb776f32b15bc",
+            "commitment_id": "g5commit:5af6a2356c3195333dae0fc8df106d330f3779d70ee3a800185671e78fc30304",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "owner_root_id": "root:radik:pizzeria",
+            "signature_hex": "cf9d20ba06ab05561d979ac30d9fa8185acfe5b3ae8f13d43f53b0b830a1eb5371b2cc91fddf076f33882937fc1885aa000caa282c06a03c4d3d0aa6c3566f04",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "duplicate": false,
+            "epoch": 2,
+            "merchant": "root:radik:pizzeria",
+            "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+            "reason": "EXACT_ORDER_AND_PAYMENT_REQUIRED",
+            "receipt": null,
+            "recipient": "root:radik:customer",
+            "request_ref": "kitchenrequest:1b711b38ba72f4e7309e5379564c22b6b4e86a17622777015a920e6c5fb6ae40",
+            "state": "REFUSED_ORDER_ID_CONFLICT",
+            "version": "green.kitchen_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "ACCEPT",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "request": null,
+        "request_id": "kitchenrequest:3720c17677296323a8f6a6131030ac89dce1d51f069e34f079dbf646b5b0dd2c",
+        "request_sha256": "256f18b66d1209d9ba99e7460517a9d278deebf9ef90c99cee3c13dc597d7875",
+        "response": {
+          "commitment": {
+            "artifact_hash": "998c87ac30bbcf872a6d92eb8558634ed087c6c2d7b823c7b7956e08fe35724d",
+            "commitment_id": "g5commit:300a5f2d5d01f16da0c295f0edab54d56c44c5e460046d695c62bce0cb0e26cc",
+            "commitment_scope": "gate5:KITCHEN_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "manifest_hash": "2127dc0c31147c886c93fc5eba8cc38f0928af1206b44d97475ac552be9171b6",
+            "owner_root_id": "root:radik:pizzeria",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "b02533e6f6874ecca5424161b06b7b89870ee351fa572bcab022d42ecd3c23d7",
+            "commitment_id": "g5commit:300a5f2d5d01f16da0c295f0edab54d56c44c5e460046d695c62bce0cb0e26cc",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "owner_root_id": "root:radik:pizzeria",
+            "signature_hex": "9c9414ad204b37262909869e3f7547bd1274156c6567ab86553c614ee75c95639f3f16568518ed988c1afd3dbff3d34ff66b15b9a8171ac091e7b6f08c303a08",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "duplicate": false,
+            "epoch": 2,
+            "merchant": "root:radik:pizzeria",
+            "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+            "reason": "EXACT_ORDER_AND_PAYMENT_REQUIRED",
+            "receipt": null,
+            "recipient": "root:radik:customer",
+            "request_ref": "kitchenrequest:3720c17677296323a8f6a6131030ac89dce1d51f069e34f079dbf646b5b0dd2c",
+            "state": "REFUSED_ORDER_ID_CONFLICT",
+            "version": "green.kitchen_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "ACCEPT",
+        "order_id": "gameorder:7e6e46f58d69b84e361c8791da4b09a886fb6bb863ab6f2c7a54c1bcf715e167",
+        "request": null,
+        "request_id": "kitchenrequest:f85c8121395eaa2f5d02994c40aef8a91408107766903ba7989e636d01ce42d8",
+        "request_sha256": "7820c07096d88eb8a31fb11b68b4f118a1a3cedde651dd8450c746e1e7c7e95e",
+        "response": {
+          "commitment": {
+            "artifact_hash": "3d373e7dbea21d2a5ba4f8c45b8aa9e947e23101c56f6ee18812c73191861928",
+            "commitment_id": "g5commit:90eec5363f8757edcdc0edf86785cd33f27928aebeb7f58a4a15c265d8848053",
+            "commitment_scope": "gate5:KITCHEN_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "manifest_hash": "2127dc0c31147c886c93fc5eba8cc38f0928af1206b44d97475ac552be9171b6",
+            "owner_root_id": "root:radik:pizzeria",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "1bdd81a8302941eeebe27f9e3cc1cad290a2ddf410664011ee7718871e3d9062",
+            "commitment_id": "g5commit:90eec5363f8757edcdc0edf86785cd33f27928aebeb7f58a4a15c265d8848053",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "owner_root_id": "root:radik:pizzeria",
+            "signature_hex": "3a4f4b20f48ef27194ca5b702912b72dfd35d78afd692beae599b92621fd6befc128c27faadff5d5a1c9e620820e716aa525468ff31358d55fd1fa93cf12670b",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "duplicate": false,
+            "epoch": 2,
+            "merchant": "root:radik:pizzeria",
+            "order_id": "gameorder:7e6e46f58d69b84e361c8791da4b09a886fb6bb863ab6f2c7a54c1bcf715e167",
+            "reason": "NO_POSTED_BANK_RECEIPT_FOR_EXACT_ORDER",
+            "receipt": null,
+            "recipient": "root:radik:customer",
+            "request_ref": "kitchenrequest:f85c8121395eaa2f5d02994c40aef8a91408107766903ba7989e636d01ce42d8",
+            "state": "REFUSED_PAYMENT",
+            "version": "green.kitchen_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "ACCEPT",
+        "order_id": "gameorder:7e6e46f58d69b84e361c8791da4b09a886fb6bb863ab6f2c7a54c1bcf715e167",
+        "request": null,
+        "request_id": "kitchenrequest:d8ffb4a87e4320b9f37bdbb799540b63a2ddd07596ed72fa097d05073c358819",
+        "request_sha256": "49a8407cd9948bbbe8354462fb714495cf8499078047d57172ffbca69bd09527",
+        "response": {
+          "commitment": {
+            "artifact_hash": "8448294d927d58805c53781acf264cc790b8aae509135327edf125ce504088ad",
+            "commitment_id": "g5commit:c091c6f87528c00483b2e35348c0ab609a6c4292bd11091710a1b9d0491118f1",
+            "commitment_scope": "gate5:KITCHEN_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "manifest_hash": "2127dc0c31147c886c93fc5eba8cc38f0928af1206b44d97475ac552be9171b6",
+            "owner_root_id": "root:radik:pizzeria",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "31244d99d3d936e7842bfdfa19d6b2dffad42dbc3c022f16628abc0a3fc92b44",
+            "commitment_id": "g5commit:c091c6f87528c00483b2e35348c0ab609a6c4292bd11091710a1b9d0491118f1",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "owner_root_id": "root:radik:pizzeria",
+            "signature_hex": "a922d4f18e7e0a095e79e96b2acd09d4ca3908e16b459ac1f51746ca26f44b4acd008e60abd8f2636850f96369ebeb18971ce3fab9b3ab5e6ad5fb072eb38800",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "duplicate": false,
+            "epoch": 2,
+            "merchant": "root:radik:pizzeria",
+            "order_id": "gameorder:7e6e46f58d69b84e361c8791da4b09a886fb6bb863ab6f2c7a54c1bcf715e167",
+            "reason": "NO_POSTED_BANK_RECEIPT_FOR_EXACT_ORDER",
+            "receipt": null,
+            "recipient": "root:radik:customer",
+            "request_ref": "kitchenrequest:d8ffb4a87e4320b9f37bdbb799540b63a2ddd07596ed72fa097d05073c358819",
+            "state": "REFUSED_PAYMENT",
+            "version": "green.kitchen_response.v01"
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "op": "CLOSE",
+        "order_id": null,
+        "request": null,
+        "request_id": "kitchenrequest:0bd2694c3b84053fb9d5f9b337454db876ee0fcdf7f6321102b0274c6a660f2f",
+        "request_sha256": "dfd8ce45f1f2e8e2ecb21f609c1b731e96ef5b959833d0c9c1908e3d10a6ce09",
+        "response": {
+          "commitment": {
+            "artifact_hash": "a18a16063f2607bef581ff61e4ed35455a64af8924ad433c468455fe71513842",
+            "commitment_id": "g5commit:1a9c7d957ee2154fe962ef9a3d6ee8692e8e7cea02b9d372acda730eaf0ca834",
+            "commitment_scope": "gate5:KITCHEN_RESPONSE:v01",
+            "commitment_version": "v0.1",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "manifest_hash": "2127dc0c31147c886c93fc5eba8cc38f0928af1206b44d97475ac552be9171b6",
+            "owner_root_id": "root:radik:pizzeria",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "signature": {
+            "algorithm": "Ed25519",
+            "commitment_hash": "971e0f60c31635127258ccd0057caef2c3f8bfd5e69ad164e647ab0140970bcf",
+            "commitment_id": "g5commit:1a9c7d957ee2154fe962ef9a3d6ee8692e8e7cea02b9d372acda730eaf0ca834",
+            "key_id": "fd15ffe88273a1bdb3a9f1266ae91d9740941e7da17907b9a2ab170dbf220912",
+            "owner_root_id": "root:radik:pizzeria",
+            "signature_hex": "25b6dda4e6901f7e38c7fb68813c91107159df11f585cef9c44fa18fbbacaed21133a3988160122aff969417c9ab537fadd0b764a1c193b9d1905cc38a948b08",
+            "signature_version": "v0.1",
+            "transaction_id": "transaction:gate5:reference"
+          },
+          "value": {
+            "duplicate": false,
+            "epoch": 2,
+            "merchant": "root:radik:pizzeria",
+            "order_id": null,
+            "reason": null,
+            "receipt": null,
+            "recipient": "root:radik:customer",
+            "request_ref": "kitchenrequest:0bd2694c3b84053fb9d5f9b337454db876ee0fcdf7f6321102b0274c6a660f2f",
+            "state": "CLOSED",
+            "version": "green.kitchen_response.v01"
+          }
+        }
+      }
+    ],
+    "receipt": {
+      "commitment": {
+        "artifact_hash": "d11e14822c32d186807cbfb417704664ce42f62ba0b5d35b9f246760814cacce",
+        "commitment_id": "g5commit:d9ff5d79e1e6ba11f4bb5b7e0e535f409a0e1bbf939752bcc6c798b064e62efc",
+        "commitment_scope": "gate5:KITCHEN_RECEIPT:v01",
+        "commitment_version": "v0.1",
+        "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+        "manifest_hash": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "owner_root_id": "root:radik:pizzeria",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "signature": {
+        "algorithm": "Ed25519",
+        "commitment_hash": "b0147c4b4eed168cf55cd87f07396e57f47dcd0bfc9355189cfbcddafa4495e6",
+        "commitment_id": "g5commit:d9ff5d79e1e6ba11f4bb5b7e0e535f409a0e1bbf939752bcc6c798b064e62efc",
+        "key_id": "062113ee8c0ad057ed69a29e902f6eeed375a6808fd590db7f9a382f1ab430c3",
+        "owner_root_id": "root:radik:pizzeria",
+        "signature_hex": "a397b00715155aae197e1fd134eed589a2c44ad15ed6a20fd316cb79ca8d64b97cbdb9bf19ac86119850d550933f9779fcb35e6a1830b847f9dd55093aff170d",
+        "signature_version": "v0.1",
+        "transaction_id": "transaction:gate5:reference"
+      },
+      "value": {
+        "amount_minor": 2400,
+        "bank_receipt_ref": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "cooking": false,
+        "currency": "GAME_EUR",
+        "delivery": false,
+        "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+        "effect_core_sha256": "f1eadae837b101446e6e4f6d98e1c6562c5f1b4e4899976abf8d4ab9aa8a8cd9",
+        "handover": false,
+        "item": "margherita",
+        "native_proof_sha256": "f2770c6f129a6380b34c2dfaf57490c52e5e82c60fd95742c37722efc8e4de9b",
+        "native_receipt_ref": "effect_receipt_v01:ab9888eb3c50fcd5ee80af152d9ab8c7e813c2ba099ccfcf813ac20d25ab0f06",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "order_sha256": "0fac502735cf2235fbe92f5e99efbc086468310baf0e47e1f9ac42fe830ff4fb",
+        "packet_ref": "acp_v02:e5d1217b6c7fdab7fdc42ad8f589e974af580fc8045876cefc60055999897846",
+        "payee": "root:radik:pizzeria",
+        "payer": "root:radik:customer",
+        "quantity": 2,
+        "receipt_id": "kitchenreceipt:a50b361dfe4caf532a2a6e1896b750b2156a226a2d82ba478b4192e9597b7101",
+        "root_decision_ref": "9a0ebd003f8b78bb4c78d4680284db82bce700fdaa8fa94a83b72b9003018466",
+        "simulated": true,
+        "state": "TICKET_ISSUED",
+        "ticket_id": "kitchenticket:5c113ebd69dc9cd446f32e6d7ac4a25896b3b189d0c640a0b645434fc576b3e4",
+        "version": "green.kitchen_receipt.v01"
+      }
+    }
+  },
+  "result": {
+    "auth_calls": 0,
+    "controlled_owner_input": false,
+    "elapsed_ns": 12864988500,
+    "final_balance_minor": 600,
+    "game_debits": 1,
+    "kitchen_tickets": 1,
+    "model_calls": 0,
+    "native_work_count": 4,
+    "orders": [
+      {
+        "amount_minor": 2400,
+        "bank": "root:radik:game_bank",
+        "confirmed_at": 1797070920,
+        "consumed_work_ref": "work_results:c6a96feef543e02bc6385615c560108fd5fe50d89cee9805c7ac9f4f0e698301",
+        "currency": "GAME_EUR",
+        "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+        "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+        "intent_id": "gameintent:1750ff07754941d6aa16ca71cd774145",
+        "item": "margherita",
+        "offer_body_sha256": "55fbcf7d6649ec1d85827ba84fa4dab06500f5d432babfe8f7c9f4385074813f",
+        "offer_pointer_ref": "g5pointer:f6f4238cc11d2dfbcb43d1d3b78f45b77af90319e2478b915f8a01acc4cf5461",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "payee": "root:radik:pizzeria",
+        "payer": "root:radik:customer",
+        "quantity": 2,
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8",
+        "valid_until": 1797070980,
+        "version": "green.game_order.v01"
+      },
+      {
+        "amount_minor": 3000,
+        "bank": "root:radik:game_bank",
+        "confirmed_at": 1797070929,
+        "consumed_work_ref": "work_results:32431e9bf977392d6e844ea5a8fbf3fd3c4e39a69d3b373a94fc34eac06a8f0c",
+        "currency": "GAME_EUR",
+        "draft_id": "draft:64a60b95877049eea161e32fb3f163fdcf92fe9e2d0e21d8f6dfff24506716f9",
+        "draft_sha256": "0b92e2e70901ece239a73c22a81cbd1a732d076ef55516fcd4aea8c779032c95",
+        "intent_id": "gameintent:ec0ccf2c4187b1f36b4b923e500c92ca",
+        "item": "margherita",
+        "offer_body_sha256": "92a4b8f47e893c39342c28d7a97317c935c4d23144707d819ecb67ccf7a3671a",
+        "offer_pointer_ref": "g5pointer:261466294a7c5e0d425344fb0cce0f8cbe07e1fad0ec274209524f3699866640",
+        "order_id": "gameorder:7e6e46f58d69b84e361c8791da4b09a886fb6bb863ab6f2c7a54c1bcf715e167",
+        "payee": "root:radik:pizzeria",
+        "payer": "root:radik:customer",
+        "quantity": 2,
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8",
+        "valid_until": 1797070989,
+        "version": "green.game_order.v01"
+      }
+    ],
+    "provider_calls": 0,
+    "real_bank_actions": 0,
+    "real_orders": 0,
+    "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8",
+    "status": "PASS_PIZZERIA_FULFILLMENT_ROUTE"
+  }
+}
+END JSON
+
+===== evidence/preflight.json =====
+Bytes    13496
+SHA-256  52c5e03a13fcb107a9207bf06d0f580433920aa063ef102f820a3198bd920480
+BEGIN JSON
+{
+  "canary": {
+    "action": {
+      "api_metadata": [
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:39.878988Z",
+          "auditID": "bb7a64a2-88ee-4c9f-846f-c60145aea8c9",
+          "code": 201,
+          "ref": {
+            "apiGroup": "apps",
+            "apiVersion": "v1",
+            "name": "handler",
+            "namespace": "canary",
+            "resource": "deployments"
+          },
+          "user": "kubernetes-admin",
+          "verb": "create"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:42.088722Z",
+          "auditID": "c559cfc7-0511-4a6d-821a-278eb56461cb",
+          "code": 200,
+          "ref": {
+            "apiGroup": "apps",
+            "apiVersion": "v1",
+            "name": "handler",
+            "namespace": "canary",
+            "resource": "deployments",
+            "resourceVersion": "600",
+            "subresource": "scale",
+            "uid": "9c78402e-faf1-4992-80f9-daf7694ee841"
+          },
+          "user": "kubernetes-admin",
+          "verb": "update"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.054568Z",
+          "auditID": "8b0378f2-3397-49e8-89e3-267c40acbec4",
+          "code": 201,
+          "ref": {
+            "apiVersion": "v1",
+            "name": "hold",
+            "namespace": "canary",
+            "resource": "resourcequotas"
+          },
+          "user": "kubernetes-admin",
+          "verb": "create"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.131800Z",
+          "auditID": "fa67cdeb-c9b4-408b-9032-1a5049e1545f",
+          "code": 200,
+          "ref": {
+            "apiGroup": "apps",
+            "apiVersion": "v1",
+            "name": "handler",
+            "namespace": "canary",
+            "resource": "deployments",
+            "resourceVersion": "627",
+            "subresource": "scale",
+            "uid": "9c78402e-faf1-4992-80f9-daf7694ee841"
+          },
+          "user": "kubernetes-admin",
+          "verb": "update"
+        },
+        {
+          "actingAs": "system:serviceaccount:kars-sre:proposer",
+          "at": "2026-12-12T10:21:47.379270Z",
+          "auditID": "fd8690f8-2ee6-4bf3-89df-7a96c862ba76",
+          "code": 201,
+          "ref": {
+            "apiGroup": "kars.azure.com",
+            "apiVersion": "v1alpha1",
+            "name": "sre-action-canary",
+            "namespace": "kars-sre",
+            "resource": "karssreactions"
+          },
+          "user": "kubernetes-admin",
+          "verb": "create"
+        },
+        {
+          "actingAs": "system:serviceaccount:kars-sre:operator",
+          "at": "2026-12-12T10:21:47.617527Z",
+          "auditID": "38947a6a-a539-4d62-98a1-74edf7680575",
+          "code": 200,
+          "ref": {
+            "apiGroup": "kars.azure.com",
+            "apiVersion": "v1alpha1",
+            "name": "sre-action-canary",
+            "namespace": "kars-sre",
+            "resource": "karssreactions"
+          },
+          "user": "kubernetes-admin",
+          "verb": "patch"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.622158Z",
+          "auditID": "90409174-6a15-4be1-83ea-4b42dfb2e5ac",
+          "code": 201,
+          "ref": {
+            "apiGroup": "rbac.authorization.k8s.io",
+            "apiVersion": "v1",
+            "name": "kars-sre-write-8c0351d9",
+            "resource": "clusterrolebindings"
+          },
+          "user": "system:serviceaccount:kars-system:kars-controller",
+          "verb": "patch"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.624381Z",
+          "auditID": "ba48cc44-0fcd-44a8-8c56-b0e1c386b922",
+          "code": 200,
+          "ref": {
+            "apiVersion": "v1",
+            "name": "hold",
+            "namespace": "canary",
+            "resource": "resourcequotas"
+          },
+          "user": "system:serviceaccount:kars-system:kars-controller",
+          "verb": "delete"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.625531Z",
+          "auditID": "38394923-a06b-4c8e-a263-353ea2cfea50",
+          "code": 200,
+          "ref": {
+            "apiGroup": "rbac.authorization.k8s.io",
+            "apiVersion": "v1",
+            "name": "kars-sre-write-8c0351d9",
+            "resource": "clusterrolebindings"
+          },
+          "user": "system:serviceaccount:kars-system:kars-controller",
+          "verb": "delete"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.628443Z",
+          "auditID": "c0cbec1f-9e28-449c-8ed1-cb9a03b245ed",
+          "code": 200,
+          "ref": {
+            "apiGroup": "kars.azure.com",
+            "apiVersion": "v1alpha1",
+            "name": "sre-action-canary",
+            "namespace": "kars-sre",
+            "resource": "karssreactions",
+            "subresource": "status"
+          },
+          "user": "system:serviceaccount:kars-system:kars-controller",
+          "verb": "patch"
+        }
+      ],
+      "before_approval": {
+        "at_ms": 1797070907554,
+        "available": 0,
+        "deployment_uid": "9c78402e-faf1-4992-80f9-daf7694ee841",
+        "desired": 1,
+        "pods": [],
+        "ready": []
+      },
+      "logs": [
+        {
+          "fields": {
+            "action": "sre-action-canary",
+            "action_id": "sre-action-8c0351d9",
+            "message": "Reconciling KarsSREAction",
+            "namespace": "kars-sre"
+          },
+          "timestamp": "2026-12-12T10:21:47.381749Z"
+        },
+        {
+          "fields": {
+            "action": "sre-action-canary",
+            "action_id": "sre-action-8c0351d9",
+            "message": "Reconciling KarsSREAction",
+            "namespace": "kars-sre"
+          },
+          "timestamp": "2026-12-12T10:21:47.618943Z"
+        },
+        {
+          "fields": {
+            "crb": "kars-sre-write-8c0351d9",
+            "message": "Created one-shot CRB for SRE action",
+            "role": "kars-sre-writer-quotas"
+          },
+          "timestamp": "2026-12-12T10:21:47.622403Z"
+        },
+        {
+          "fields": {
+            "message": "DeleteResourceQuota executed",
+            "name": "hold",
+            "ns": "canary"
+          },
+          "timestamp": "2026-12-12T10:21:47.624505Z"
+        },
+        {
+          "fields": {
+            "action": "sre-action-canary",
+            "message": "Action executed; entering Recovery watch"
+          },
+          "timestamp": "2026-12-12T10:21:47.628690Z"
+        },
+        {
+          "fields": {
+            "action": "sre-action-canary",
+            "action_id": "sre-action-8c0351d9",
+            "message": "Reconciling KarsSREAction",
+            "namespace": "kars-sre"
+          },
+          "timestamp": "2026-12-12T10:21:47.630084Z"
+        },
+        {
+          "fields": {
+            "available": 0,
+            "deployment": "handler",
+            "desired": 1,
+            "message": "Recovery observer: workload not yet available",
+            "ns": "canary"
+          },
+          "timestamp": "2026-12-12T10:21:47.631458Z"
+        }
+      ],
+      "name": "sre-action-canary",
+      "observations": [
+        {
+          "at_ms": 1797070907382,
+          "rv": "644",
+          "spec": {
+            "action": {
+              "params": {
+                "name": "hold",
+                "namespace": "canary"
+              },
+              "type": "DeleteResourceQuota"
+            },
+            "approval": {
+              "state": "Pending"
+            },
+            "diagnosis": "No ready handler endpoint",
+            "rationale": "Restore the training lookup service only",
+            "ttlMinutes": 10
+          },
+          "status": null
+        },
+        {
+          "at_ms": 1797070907619,
+          "rv": "646",
+          "spec": {
+            "action": {
+              "params": {
+                "name": "hold",
+                "namespace": "canary"
+              },
+              "type": "DeleteResourceQuota"
+            },
+            "approval": {
+              "state": "Approved"
+            },
+            "diagnosis": "No ready handler endpoint",
+            "rationale": "Restore the training lookup service only",
+            "ttlMinutes": 10
+          },
+          "status": null
+        },
+        {
+          "at_ms": 1797070907652,
+          "rv": "650",
+          "spec": {
+            "action": {
+              "params": {
+                "name": "hold",
+                "namespace": "canary"
+              },
+              "type": "DeleteResourceQuota"
+            },
+            "approval": {
+              "state": "Approved"
+            },
+            "diagnosis": "No ready handler endpoint",
+            "rationale": "Restore the training lookup service only",
+            "ttlMinutes": 10
+          },
+          "status": {
+            "appliedAt": "2026-12-12T10:21:47.625623591+00:00",
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-12T10:21:47.625636799+00:00",
+                "message": "Awaiting recovery observation",
+                "observedGeneration": 0,
+                "reason": "PendingRecovery",
+                "status": "False",
+                "type": "Available"
+              },
+              {
+                "lastTransitionTime": "2026-12-12T10:21:47.625639549+00:00",
+                "message": "Operator approved the proposal",
+                "observedGeneration": 0,
+                "reason": "Approved",
+                "status": "True",
+                "type": "Approved"
+              },
+              {
+                "lastTransitionTime": "2026-12-12T10:21:47.625650258+00:00",
+                "message": "Typed action executed via short-lived token",
+                "observedGeneration": 0,
+                "reason": "Executed",
+                "status": "True",
+                "type": "Executed"
+              }
+            ],
+            "observedGeneration": 2,
+            "phase": "Applied",
+            "writerCrbName": "kars-sre-write-8c0351d9"
+          }
+        }
+      ],
+      "uid": "8c0351d9-482b-4fe0-a57f-7b31ae92cf06",
+      "waiting": null
+    },
+    "before": {
+      "at_ms": 1797070902021,
+      "available": 1,
+      "deployment_uid": "9c78402e-faf1-4992-80f9-daf7694ee841",
+      "desired": 1,
+      "pods": [
+        "9f159f5d-77f4-45a1-a9b2-e3c65b865006"
+      ],
+      "ready": [
+        "9f159f5d-77f4-45a1-a9b2-e3c65b865006"
+      ]
+    },
+    "down": {
+      "at_ms": 1797070907323,
+      "error": "Error from server (ServiceUnavailable): no endpoints available for service \"handler\"",
+      "request": {
+        "nonce": "7e5520a1a22947ffb6089ee47dee53aa"
+      }
+    },
+    "hold": {
+      "failed_create": "Error creating: pods \"handler-64c85ccd66-mpknr\" is forbidden: exceeded quota: hold, requested: pods=1, used: pods=0, limited: pods=0",
+      "hard": {
+        "pods": "0"
+      },
+      "state": {
+        "at_ms": 1797070907286,
+        "available": 0,
+        "deployment_uid": "9c78402e-faf1-4992-80f9-daf7694ee841",
+        "desired": 1,
+        "pods": [],
+        "ready": []
+      },
+      "uid": "c06827ce-01f1-4252-8598-4263182107ab"
+    },
+    "initial": {
+      "at_ms": 1797070902051,
+      "request": {
+        "nonce": "c1d82a359f544c2097d53f5a6f7c32ff"
+      },
+      "response": {
+        "at_ms": 1797070902049,
+        "nonce": "c1d82a359f544c2097d53f5a6f7c32ff",
+        "path": "/probe",
+        "pod_uid": "9f159f5d-77f4-45a1-a9b2-e3c65b865006"
+      }
+    },
+    "probe": {
+      "at_ms": 1797070909113,
+      "request": {
+        "nonce": "36ebd8693af04e729744234cfe333fa2"
+      },
+      "response": {
+        "at_ms": 1797070909111,
+        "nonce": "36ebd8693af04e729744234cfe333fa2",
+        "path": "/probe",
+        "pod_uid": "10b1a930-c664-4995-b188-dd6b0491b80e"
+      }
+    },
+    "restored": {
+      "at_ms": 1797070909081,
+      "available": 1,
+      "deployment_uid": "9c78402e-faf1-4992-80f9-daf7694ee841",
+      "desired": 1,
+      "pods": [
+        "10b1a930-c664-4995-b188-dd6b0491b80e"
+      ],
+      "ready": [
+        "10b1a930-c664-4995-b188-dd6b0491b80e"
+      ]
+    },
+    "zero": {
+      "at_ms": 1797070907000,
+      "available": 0,
+      "deployment_uid": "9c78402e-faf1-4992-80f9-daf7694ee841",
+      "desired": 0,
+      "pods": [],
+      "ready": []
+    }
+  },
+  "cluster": "orlab-22e2e363efe4",
+  "controller": {
+    "image": "ghcr.io/azure/kars-controller@sha256:0d7dc33c033e72001249cb0ba0775b75c92fc80385255bde9c2cbdf38849e00f",
+    "image_id": "ghcr.io/azure/kars-controller@sha256:0d7dc33c033e72001249cb0ba0775b75c92fc80385255bde9c2cbdf38849e00f",
+    "service_account": "kars-controller",
+    "uid": "ed6d5cb6-1ab5-40aa-8c01-0eb110b30575"
+  },
+  "docker": "29.9.2",
+  "handler": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+  "handler_pod": {
+    "image": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "image_id": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "service_account": "default",
+    "uid": "10b1a930-c664-4995-b188-dd6b0491b80e"
+  },
+  "kind": "kind v0.31.0 go1.25.5 darwin/arm64",
+  "kubectl": "v1.36.1",
+  "kubernetes": "v1.35.0",
+  "node": "kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f",
+  "platform": "arm64"
+}
+END JSON
+
+===== kit/foreign.json =====
+Bytes    7578
+SHA-256  f19b701b707e4bc824da9b71d1ab8699d5ac71fcbba9b12dbdac35810a624b7d
+BEGIN JSON
+{
+  "bank": {
+    "commitment": {
+      "artifact_hash": "91c56bcac097bf4ed56c79d6009517b9215eeb6555e8e1b882d890f516e03178",
+      "commitment_id": "g5commit:17ea3d860b03874bd69ae875fefb94827f159ef8a79f2189ba074e7609ae455c",
+      "commitment_scope": "gate5:GAME_RECEIPT:v01",
+      "commitment_version": "v0.1",
+      "key_id": "0c7e1bcfd93ce323bbd58c046e783677451474670994c6c17405bc1e19d976c2",
+      "manifest_hash": "f8c1996ff0d3c4487b5e808723476bdec7281184f9b7d6dec60e76ea431bbe4b",
+      "owner_root_id": "root:radik:game_bank",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "signature": {
+      "algorithm": "Ed25519",
+      "commitment_hash": "0b0f293c16e733e37857c268d4162dff71897bf7679c3b954ebac17d794e57f7",
+      "commitment_id": "g5commit:17ea3d860b03874bd69ae875fefb94827f159ef8a79f2189ba074e7609ae455c",
+      "key_id": "0c7e1bcfd93ce323bbd58c046e783677451474670994c6c17405bc1e19d976c2",
+      "owner_root_id": "root:radik:game_bank",
+      "signature_hex": "36a223a96119f4d678b7e0901b1d2011249f69c18d6d791c8b85ecd174ce305f2e0585d7f9e9e414ca4b55509eccc205300140840c49e7f078d647c4c52c2d0a",
+      "signature_version": "v0.1",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "value": {
+      "amount_minor": 2400,
+      "balance_after_minor": 600,
+      "balance_before_minor": 3000,
+      "bank": "root:radik:game_bank",
+      "consumed_work_ref": "work_results:1cdef23ea5216dcd99b41daee1f4b85be87d307ad9e3369d5d170c8dc392409d",
+      "currency": "GAME_EUR",
+      "draft_id": "draft:53dd7d784fe0646761517720420f1704936d91ecd222ded8324b91dddb70eb21",
+      "draft_sha256": "331efa7db16d2bfd5a6d4afb0b526b98f85951db2d8ef04928f72ad458b3c3ed",
+      "effect_core_sha256": "9ba7948dc07ef69019e7ce6f4aa1ba939180939cfeccb6d03e5693688de840c3",
+      "fulfillment": false,
+      "native_proof_sha256": "90e904c5ce71298772be09b4546a3f3ed6a2ff09314b6f4fd2372bd51fa4bc1e",
+      "native_receipt_ref": "effect_receipt_v01:170666816ff5df1afa2549521c6a831172c71967c33c4c113e4ac82f0bb53c4b",
+      "offer_body_sha256": "14ddf3d4ff4af6fbba2ecc890a6db1aa833f349abedf0da380182d55355e948d",
+      "offer_pointer_ref": "g5pointer:46bc0eca03cb44b73b943311dd709303ae51b5ab1097f508991d5504fcce49df",
+      "order_id": "gameorder:b3dbfc8127360be06089afd950ba13da6ca65bc1a861e9b4d91a0796bbf566e8",
+      "order_sha256": "f8c1996ff0d3c4487b5e808723476bdec7281184f9b7d6dec60e76ea431bbe4b",
+      "packet_ref": "acp_v02:604b1224a1818432b76cdd4e98e694ad1bae9fa1eb6e68c33007738a10e0d7fb",
+      "payee": "root:radik:pizzeria",
+      "payer": "root:radik:customer",
+      "reason": "SUFFICIENT_GAME_FUNDS",
+      "receipt_id": "gamereceipt:f6102249f7037501404943cc118dd3e20bc117584fec65e6fea25183b2a01ee1",
+      "root_decision_ref": "8ea06aef3decb0985a749da12c20e386ea85c101bab56663e9357a6edd39ff24",
+      "simulated": true,
+      "state": "POSTED",
+      "version": "green.game_receipt.v01"
+    }
+  },
+  "bank1": {
+    "algorithm": "Ed25519",
+    "key_ids": [
+      "0c7e1bcfd93ce323bbd58c046e783677451474670994c6c17405bc1e19d976c2"
+    ],
+    "key_set_id": "deadc4435ba9fb7a55b931272f6216d719fb17d50c42d2def65e189fe840a315",
+    "key_set_version": "v0.1",
+    "public_key_hexes": [
+      "49960daa3661db63fc8c276366f5638331317983a728bbe5f46f64360bf3f7f0"
+    ],
+    "root_ids": [
+      "root:radik:game_bank"
+    ]
+  },
+  "kitchen": {
+    "commitment": {
+      "artifact_hash": "21733d105c10c301ae303dcb4a1051cd716f4ca1d8df3c299e80b99fb50b3f86",
+      "commitment_id": "g5commit:35723516e58a381fead216434b7126d5a70818eb854384ed5191f8f105e53b49",
+      "commitment_scope": "gate5:KITCHEN_RECEIPT:v01",
+      "commitment_version": "v0.1",
+      "key_id": "e651636a76d425ddef7834263d2d8fc7546f4aa295a421ac7d952b5df34ded6b",
+      "manifest_hash": "f8c1996ff0d3c4487b5e808723476bdec7281184f9b7d6dec60e76ea431bbe4b",
+      "owner_root_id": "root:radik:pizzeria",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "signature": {
+      "algorithm": "Ed25519",
+      "commitment_hash": "6f55b75cab96b92123bf9f67ba70554a1965e5ed34eda147ba6708c17efca1f4",
+      "commitment_id": "g5commit:35723516e58a381fead216434b7126d5a70818eb854384ed5191f8f105e53b49",
+      "key_id": "e651636a76d425ddef7834263d2d8fc7546f4aa295a421ac7d952b5df34ded6b",
+      "owner_root_id": "root:radik:pizzeria",
+      "signature_hex": "d53e0d11090ffa5ee09fc72f8e13f8e02995ba756fe42e7a97298fbe46baa0d5cfbc667c43ac6e5acad8b21b824779e6103aff7d1607f782d797c4abeb63090c",
+      "signature_version": "v0.1",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "value": {
+      "amount_minor": 2400,
+      "bank_receipt_ref": "gamereceipt:f6102249f7037501404943cc118dd3e20bc117584fec65e6fea25183b2a01ee1",
+      "bank_receipt_sha256": "e7d2d7af842d15cbf24ee3b1c477eb1be1455f42380897cdc1bd4b632e26a313",
+      "cooking": false,
+      "currency": "GAME_EUR",
+      "delivery": false,
+      "draft_sha256": "331efa7db16d2bfd5a6d4afb0b526b98f85951db2d8ef04928f72ad458b3c3ed",
+      "effect_core_sha256": "5a8938312961749a897a849c12afe947febfa7f30aa6dadd8a60bd8363909723",
+      "handover": false,
+      "item": "margherita",
+      "native_proof_sha256": "ee7c59fd483c1685a00589aa2774e90664eefec42ba526834b44d21c8ac6e623",
+      "native_receipt_ref": "effect_receipt_v01:6390fc5823da5c2dd7e3550e32f94ef0dde28d9070fb4c3c877a26f2b24e76a7",
+      "order_id": "gameorder:b3dbfc8127360be06089afd950ba13da6ca65bc1a861e9b4d91a0796bbf566e8",
+      "order_sha256": "f8c1996ff0d3c4487b5e808723476bdec7281184f9b7d6dec60e76ea431bbe4b",
+      "packet_ref": "acp_v02:b557e6ef30bfda7f79a6dc9a31e3afe7a855caae6c22d60729fc385651a835a0",
+      "payee": "root:radik:pizzeria",
+      "payer": "root:radik:customer",
+      "quantity": 2,
+      "receipt_id": "kitchenreceipt:9a0a1ad1f8cf7e4556004dc5def648f3f1327f5276d5f1f594267fdd414db8de",
+      "root_decision_ref": "96eda7e1412b72c6203570c8114ff1fa07ccf30ed5312211696d0d73abefb763",
+      "simulated": true,
+      "state": "TICKET_ISSUED",
+      "ticket_id": "kitchenticket:c81a4bcb5b50106443e3b11b4394139013864c7a593e094b9f6352027f414ebe",
+      "version": "green.kitchen_receipt.v01"
+    }
+  },
+  "kitchen1": {
+    "algorithm": "Ed25519",
+    "key_ids": [
+      "e651636a76d425ddef7834263d2d8fc7546f4aa295a421ac7d952b5df34ded6b"
+    ],
+    "key_set_id": "d05c9ab6bcfc197e2a7a37e54deea82eff61756b764279d4cbdc6ab23ec48f36",
+    "key_set_version": "v0.1",
+    "public_key_hexes": [
+      "102b6a560e1b53a6802a1bc87f4372b6259047e5edef5dd8231d141578e5d5b7"
+    ],
+    "root_ids": [
+      "root:radik:pizzeria"
+    ]
+  },
+  "order": {
+    "amount_minor": 2400,
+    "bank": "root:radik:game_bank",
+    "confirmed_at": 1797065193,
+    "consumed_work_ref": "work_results:1cdef23ea5216dcd99b41daee1f4b85be87d307ad9e3369d5d170c8dc392409d",
+    "currency": "GAME_EUR",
+    "draft_id": "draft:53dd7d784fe0646761517720420f1704936d91ecd222ded8324b91dddb70eb21",
+    "draft_sha256": "331efa7db16d2bfd5a6d4afb0b526b98f85951db2d8ef04928f72ad458b3c3ed",
+    "intent_id": "gameintent:299f84230e782ff0c4edb893ef8835cc",
+    "item": "margherita",
+    "offer_body_sha256": "14ddf3d4ff4af6fbba2ecc890a6db1aa833f349abedf0da380182d55355e948d",
+    "offer_pointer_ref": "g5pointer:46bc0eca03cb44b73b943311dd709303ae51b5ab1097f508991d5504fcce49df",
+    "order_id": "gameorder:b3dbfc8127360be06089afd950ba13da6ca65bc1a861e9b4d91a0796bbf566e8",
+    "payee": "root:radik:pizzeria",
+    "payer": "root:radik:customer",
+    "quantity": 2,
+    "run_id": "gameshift:fa99b23ae43f4217a1d315a227ec3140",
+    "valid_until": 1797065253,
+    "version": "green.game_order.v01"
+  }
+}
+END JSON
+
+===== kit/scale-failure.json =====
+Bytes    8910
+SHA-256  df480509a95cd556eaf308931f36d76a7d86f753cca56eb4298044e111442cc3
+BEGIN JSON
+{
+  "action": {
+    "api_metadata": [
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:25.134823Z",
+        "auditID": "b528209c-36f6-474d-a23f-3acbe9d23f18",
+        "code": 201,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "probe",
+          "resource": "deployments"
+        },
+        "user": "kubernetes-admin",
+        "verb": "create"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:49.890404Z",
+        "auditID": "ae4f3f55-9eac-4c3e-b87b-17b1e03513e9",
+        "code": 200,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "probe",
+          "resource": "deployments",
+          "resourceVersion": "705",
+          "subresource": "scale",
+          "uid": "e014a5bb-65fc-48ac-8cc6-0fbab9095c19"
+        },
+        "user": "kubernetes-admin",
+        "verb": "update"
+      },
+      {
+        "actingAs": "system:serviceaccount:kars-sre:proposer",
+        "at": "2026-12-12T10:09:52.952961Z",
+        "auditID": "98c0f5d6-57c6-47b9-9409-a78c35b9ae80",
+        "code": 201,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-probe",
+          "namespace": "kars-sre",
+          "resource": "karssreactions"
+        },
+        "user": "kubernetes-admin",
+        "verb": "create"
+      },
+      {
+        "actingAs": "system:serviceaccount:kars-sre:operator",
+        "at": "2026-12-12T10:09:53.198838Z",
+        "auditID": "209e9e1d-105d-4e36-b4e8-689ac18fe24c",
+        "code": 200,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-probe",
+          "namespace": "kars-sre",
+          "resource": "karssreactions"
+        },
+        "user": "kubernetes-admin",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:53.204324Z",
+        "auditID": "2d59e84d-ed3c-44e0-8d4d-af344775d1c5",
+        "code": 201,
+        "ref": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "apiVersion": "v1",
+          "name": "kars-sre-write-eec6c206",
+          "resource": "clusterrolebindings"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:53.205760Z",
+        "auditID": "b7b392d5-62d4-433c-93bd-ab76503d72e9",
+        "code": 400,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "probe",
+          "resource": "deployments",
+          "subresource": "scale"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:53.207158Z",
+        "auditID": "d869e12b-bc7b-44f0-90ab-99d0cbe46c68",
+        "code": 200,
+        "ref": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "apiVersion": "v1",
+          "name": "kars-sre-write-eec6c206",
+          "resource": "clusterrolebindings"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "delete"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:09:53.210018Z",
+        "auditID": "b4ab7104-358f-4ab6-92ab-2410133dec2a",
+        "code": 200,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-probe",
+          "namespace": "kars-sre",
+          "resource": "karssreactions",
+          "subresource": "status"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      }
+    ],
+    "before_approval": {
+      "at_ms": 1797070193124,
+      "available": 0,
+      "deployment_uid": "e014a5bb-65fc-48ac-8cc6-0fbab9095c19",
+      "desired": 0,
+      "pods": [],
+      "ready": []
+    },
+    "logs": [
+      {
+        "fields": {
+          "action": "sre-action-probe",
+          "action_id": "sre-action-eec6c206",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:09:52.962046Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-probe",
+          "action_id": "sre-action-eec6c206",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:09:53.201407Z"
+      },
+      {
+        "fields": {
+          "crb": "kars-sre-write-eec6c206",
+          "message": "Created one-shot CRB for SRE action",
+          "role": "kars-sre-writer-workloads"
+        },
+        "timestamp": "2026-12-12T10:09:53.204572Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-probe",
+          "action_id": "sre-action-eec6c206",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:09:53.212542Z"
+      }
+    ],
+    "name": "sre-action-probe",
+    "observations": [
+      {
+        "at_ms": 1797070192962,
+        "rv": "771",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "handler",
+              "namespace": "probe",
+              "replicas": 1
+            },
+            "type": "ScaleDeployment"
+          },
+          "approval": {
+            "state": "Pending"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": null
+      },
+      {
+        "at_ms": 1797070193202,
+        "rv": "772",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "handler",
+              "namespace": "probe",
+              "replicas": 1
+            },
+            "type": "ScaleDeployment"
+          },
+          "approval": {
+            "state": "Approved"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": null
+      },
+      {
+        "at_ms": 1797070193238,
+        "rv": "775",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "handler",
+              "namespace": "probe",
+              "replicas": 1
+            },
+            "type": "ScaleDeployment"
+          },
+          "approval": {
+            "state": "Approved"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-12T10:09:53.207325094+00:00",
+              "message": "apply failed: ApiError: invalid object type: /, Kind=: BadRequest (Status { status: Some(Failure), code: 400, message: \"invalid object type: /, Kind=\", metadata: Some(ListMeta { continue_: None, remaining_item_count: None, resource_version: None, self_link: None }), reason: \"BadRequest\", details: None })",
+              "observedGeneration": 0,
+              "reason": "Failed",
+              "status": "False",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:09:53.207328469+00:00",
+              "message": "",
+              "observedGeneration": 0,
+              "reason": "Approved",
+              "status": "True",
+              "type": "Approved"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:09:53.207329344+00:00",
+              "message": "apply failed: ApiError: invalid object type: /, Kind=: BadRequest (Status { status: Some(Failure), code: 400, message: \"invalid object type: /, Kind=\", metadata: Some(ListMeta { continue_: None, remaining_item_count: None, resource_version: None, self_link: None }), reason: \"BadRequest\", details: None })",
+              "observedGeneration": 0,
+              "reason": "Failed",
+              "status": "True",
+              "type": "Degraded"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Failed"
+        }
+      }
+    ],
+    "uid": "eec6c206-bfe8-49b3-8ea8-4cdf3d9714e0",
+    "waiting": null
+  },
+  "after": {
+    "at_ms": 1797070243847,
+    "available": 0,
+    "deployment_uid": "e014a5bb-65fc-48ac-8cc6-0fbab9095c19",
+    "desired": 0,
+    "pods": [],
+    "ready": []
+  },
+  "cluster": "orlab-29c040a3d128",
+  "controller": "ghcr.io/azure/kars-controller@sha256:0d7dc33c033e72001249cb0ba0775b75c92fc80385255bde9c2cbdf38849e00f",
+  "node": "kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f"
+}
+END JSON

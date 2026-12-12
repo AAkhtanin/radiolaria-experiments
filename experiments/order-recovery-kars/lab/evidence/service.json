@@ -1,0 +1,788 @@
+{
+  "action": {
+    "api_metadata": [
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:21:49.357146Z",
+        "auditID": "6a932863-e1df-4b7a-a2e1-ff99dcbcc01e",
+        "code": 201,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "orders",
+          "resource": "deployments"
+        },
+        "user": "kubernetes-admin",
+        "verb": "create"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:21:52.213319Z",
+        "auditID": "ce672702-d074-494e-a1d6-d93d747d5ff8",
+        "code": 200,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "orders",
+          "resource": "deployments",
+          "resourceVersion": "707",
+          "subresource": "scale",
+          "uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7"
+        },
+        "user": "kubernetes-admin",
+        "verb": "update"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.045997Z",
+        "auditID": "28f20092-cb54-4d44-901a-e3479112f7a4",
+        "code": 201,
+        "ref": {
+          "apiVersion": "v1",
+          "name": "hold",
+          "namespace": "orders",
+          "resource": "resourcequotas"
+        },
+        "user": "kubernetes-admin",
+        "verb": "create"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.129795Z",
+        "auditID": "5ccec268-4dab-47ab-87d3-ec5c3ceff9cb",
+        "code": 200,
+        "ref": {
+          "apiGroup": "apps",
+          "apiVersion": "v1",
+          "name": "handler",
+          "namespace": "orders",
+          "resource": "deployments",
+          "resourceVersion": "732",
+          "subresource": "scale",
+          "uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7"
+        },
+        "user": "kubernetes-admin",
+        "verb": "update"
+      },
+      {
+        "actingAs": "system:serviceaccount:kars-sre:proposer",
+        "at": "2026-12-12T10:22:05.373165Z",
+        "auditID": "699abd2b-f1c5-448c-a763-d0efc2f7adf1",
+        "code": 201,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-orders",
+          "namespace": "kars-sre",
+          "resource": "karssreactions"
+        },
+        "user": "kubernetes-admin",
+        "verb": "create"
+      },
+      {
+        "actingAs": "system:serviceaccount:kars-sre:operator",
+        "at": "2026-12-12T10:22:05.641814Z",
+        "auditID": "74d11b38-656a-4bee-846e-6c37d928eee5",
+        "code": 200,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-orders",
+          "namespace": "kars-sre",
+          "resource": "karssreactions"
+        },
+        "user": "kubernetes-admin",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.646358Z",
+        "auditID": "3b89510f-aaa4-48ce-89fe-51333b4434d9",
+        "code": 201,
+        "ref": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "apiVersion": "v1",
+          "name": "kars-sre-write-24bbf9f1",
+          "resource": "clusterrolebindings"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.650172Z",
+        "auditID": "abaf9960-c91c-44d3-89eb-27b7ede6a283",
+        "code": 200,
+        "ref": {
+          "apiVersion": "v1",
+          "name": "hold",
+          "namespace": "orders",
+          "resource": "resourcequotas"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "delete"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.653892Z",
+        "auditID": "6ae0e4f4-0267-4881-95ec-aff747eac923",
+        "code": 200,
+        "ref": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "apiVersion": "v1",
+          "name": "kars-sre-write-24bbf9f1",
+          "resource": "clusterrolebindings"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "delete"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:05.656961Z",
+        "auditID": "d8ac2f02-3a08-4209-8ab2-47f949e3e565",
+        "code": 200,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-orders",
+          "namespace": "kars-sre",
+          "resource": "karssreactions",
+          "subresource": "status"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      },
+      {
+        "actingAs": null,
+        "at": "2026-12-12T10:22:35.694414Z",
+        "auditID": "0f2ebd1a-0759-407b-a4dd-1ae615f74206",
+        "code": 200,
+        "ref": {
+          "apiGroup": "kars.azure.com",
+          "apiVersion": "v1alpha1",
+          "name": "sre-action-orders",
+          "namespace": "kars-sre",
+          "resource": "karssreactions",
+          "subresource": "status"
+        },
+        "user": "system:serviceaccount:kars-system:kars-controller",
+        "verb": "patch"
+      }
+    ],
+    "before_approval": {
+      "at_ms": 1797070925563,
+      "available": 0,
+      "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+      "desired": 1,
+      "pods": [],
+      "ready": []
+    },
+    "logs": [
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:05.375836Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:05.643365Z"
+      },
+      {
+        "fields": {
+          "crb": "kars-sre-write-24bbf9f1",
+          "message": "Created one-shot CRB for SRE action",
+          "role": "kars-sre-writer-quotas"
+        },
+        "timestamp": "2026-12-12T10:22:05.646614Z"
+      },
+      {
+        "fields": {
+          "message": "DeleteResourceQuota executed",
+          "name": "hold",
+          "ns": "orders"
+        },
+        "timestamp": "2026-12-12T10:22:05.650527Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "message": "Action executed; entering Recovery watch"
+        },
+        "timestamp": "2026-12-12T10:22:05.657203Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:05.658660Z"
+      },
+      {
+        "fields": {
+          "available": 0,
+          "deployment": "handler",
+          "desired": 1,
+          "message": "Recovery observer: workload not yet available",
+          "ns": "orders"
+        },
+        "timestamp": "2026-12-12T10:22:05.660222Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:15.663642Z"
+      },
+      {
+        "fields": {
+          "message": "Recovery observer: recent failure event still present",
+          "ns": "orders"
+        },
+        "timestamp": "2026-12-12T10:22:15.670378Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:25.672445Z"
+      },
+      {
+        "fields": {
+          "message": "Recovery observer: recent failure event still present",
+          "ns": "orders"
+        },
+        "timestamp": "2026-12-12T10:22:25.678057Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:35.684187Z"
+      },
+      {
+        "fields": {
+          "message": "Recovery observer: no recent failure events \u2014 Recovered",
+          "ns": "orders"
+        },
+        "timestamp": "2026-12-12T10:22:35.689461Z"
+      },
+      {
+        "fields": {
+          "action": "sre-action-orders",
+          "action_id": "sre-action-24bbf9f1",
+          "message": "Reconciling KarsSREAction",
+          "namespace": "kars-sre"
+        },
+        "timestamp": "2026-12-12T10:22:35.696145Z"
+      }
+    ],
+    "name": "sre-action-orders",
+    "observations": [
+      {
+        "at_ms": 1797070925380,
+        "rv": "764",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "hold",
+              "namespace": "orders"
+            },
+            "type": "DeleteResourceQuota"
+          },
+          "approval": {
+            "state": "Pending"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": null
+      },
+      {
+        "at_ms": 1797070925647,
+        "rv": "766",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "hold",
+              "namespace": "orders"
+            },
+            "type": "DeleteResourceQuota"
+          },
+          "approval": {
+            "state": "Approved"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": null
+      },
+      {
+        "at_ms": 1797070925684,
+        "rv": "770",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "hold",
+              "namespace": "orders"
+            },
+            "type": "DeleteResourceQuota"
+          },
+          "approval": {
+            "state": "Approved"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": {
+          "appliedAt": "2026-12-12T10:22:05.654135460+00:00",
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-12T10:22:05.654193169+00:00",
+              "message": "Awaiting recovery observation",
+              "observedGeneration": 0,
+              "reason": "PendingRecovery",
+              "status": "False",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:22:05.654199085+00:00",
+              "message": "Operator approved the proposal",
+              "observedGeneration": 0,
+              "reason": "Approved",
+              "status": "True",
+              "type": "Approved"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:22:05.654201585+00:00",
+              "message": "Typed action executed via short-lived token",
+              "observedGeneration": 0,
+              "reason": "Executed",
+              "status": "True",
+              "type": "Executed"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Applied",
+          "writerCrbName": "kars-sre-write-24bbf9f1"
+        }
+      },
+      {
+        "at_ms": 1797070955744,
+        "rv": "837",
+        "spec": {
+          "action": {
+            "params": {
+              "name": "hold",
+              "namespace": "orders"
+            },
+            "type": "DeleteResourceQuota"
+          },
+          "approval": {
+            "state": "Approved"
+          },
+          "diagnosis": "No ready handler endpoint",
+          "rationale": "Restore the training lookup service only",
+          "ttlMinutes": 10
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-12T10:22:35.689490710+00:00",
+              "message": "no FailedCreate events in last 30s",
+              "observedGeneration": 0,
+              "reason": "Recovered",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:22:35.689494544+00:00",
+              "message": "",
+              "observedGeneration": 0,
+              "reason": "Approved",
+              "status": "True",
+              "type": "Approved"
+            },
+            {
+              "lastTransitionTime": "2026-12-12T10:22:35.689496044+00:00",
+              "message": "no FailedCreate events in last 30s",
+              "observedGeneration": 0,
+              "reason": "Recovered",
+              "status": "False",
+              "type": "Degraded"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Recovered"
+        }
+      }
+    ],
+    "uid": "24bbf9f1-74ca-408c-b353-a39fa45a5a3b",
+    "waiting": {
+      "at_ms": 1797070925564,
+      "kitchen_receipts": 0,
+      "pending": {
+        "bank_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "bank_state": "POSTED",
+        "new_intent_allowed": false,
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "receipt_received": false,
+        "reconcile_only": true,
+        "state": "KITCHEN_UNKNOWN_DELIVERY"
+      },
+      "pid": 90800,
+      "seq": 26,
+      "status": "UNKNOWN_DELIVERY"
+    }
+  },
+  "blocked": {
+    "at_ms": 1797070925328,
+    "error": "Error from server (ServiceUnavailable): no endpoints available for service \"handler\"",
+    "request": {
+      "nonce": "1f830d25cebd400e9f8e847c0a7c4a45"
+    }
+  },
+  "challenge": {
+    "checker": "proof.mjs / assess (copy)",
+    "missing": {
+      "outcome": "UNRESOLVED",
+      "reason": "MISSING_RECEIPT"
+    },
+    "other": {
+      "amount_minor": 2400,
+      "currency": "GAME_EUR",
+      "different": [
+        "order_id",
+        "order_sha256",
+        "bank_receipt_sha256",
+        "bank_receipt_ref",
+        "draft_sha256"
+      ],
+      "outcome": "UNRESOLVED",
+      "reason": "WRONG_ORDER",
+      "receipt_sha256": "614db1bf17606e32e6f71baf9c2efaffa981fe791703ebdc7839cf46a53a6bff",
+      "source_order": "gameorder:b3dbfc8127360be06089afd950ba13da6ca65bc1a861e9b4d91a0796bbf566e8",
+      "source_signatures_verified": 2
+    }
+  },
+  "clock_sample": {
+    "at_ms": 1797070912021,
+    "monotonic_ns": 4137281438640791
+  },
+  "delivery": {
+    "at_ms": 1797070927311,
+    "request": {
+      "job": {
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+      },
+      "nonce": "e995d90ffc9e4085b8d4cc23e036eaee"
+    },
+    "response": {
+      "at_ms": 1797070927306,
+      "command": {
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "kind": "RECONCILE",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+      },
+      "job_sha256": "1d7a78545df38924d5b1af4fb8f956302ffbe8edd56c63bf9e97725f75f4ef59",
+      "nonce": "e995d90ffc9e4085b8d4cc23e036eaee",
+      "path": "/job",
+      "pod_uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+    }
+  },
+  "down_at_order": {
+    "at_ms": 1797070924950,
+    "available": 0,
+    "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+    "desired": 0,
+    "pods": [],
+    "ready": []
+  },
+  "failed_delivery": {
+    "at_ms": 1797070924989,
+    "error": "Error from server (ServiceUnavailable): no endpoints available for service \"handler\"",
+    "request": {
+      "job": {
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+      },
+      "nonce": "369fed477ba041dd8369352a935d2e30"
+    }
+  },
+  "handler_log": [
+    {
+      "at_ms": 1797070927274,
+      "nonce": "b08f2936968a448c834765f256e1fca2",
+      "path": "/probe",
+      "pod_uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+    },
+    {
+      "at_ms": 1797070927306,
+      "command": {
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "kind": "RECONCILE",
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+      },
+      "job_sha256": "1d7a78545df38924d5b1af4fb8f956302ffbe8edd56c63bf9e97725f75f4ef59",
+      "nonce": "e995d90ffc9e4085b8d4cc23e036eaee",
+      "path": "/job",
+      "pod_uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+    }
+  ],
+  "hold": {
+    "failed_create": "Error creating: pods \"handler-64c85ccd66-h7rpb\" is forbidden: exceeded quota: hold, requested: pods=1, used: pods=0, limited: pods=0",
+    "hard": {
+      "pods": "0"
+    },
+    "state": {
+      "at_ms": 1797070925292,
+      "available": 0,
+      "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+      "desired": 1,
+      "pods": [],
+      "ready": []
+    },
+    "uid": "c732dd14-2f7d-4b25-9655-5d561abe54c6"
+  },
+  "initial": {
+    "at_ms": 1797070912021,
+    "available": 1,
+    "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+    "desired": 1,
+    "pods": [
+      "95ca88bf-3ed5-4977-82a0-324bf2d9ec1b"
+    ],
+    "ready": [
+      "95ca88bf-3ed5-4977-82a0-324bf2d9ec1b"
+    ]
+  },
+  "new_pod": {
+    "image": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "image_id": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "replica_set": "ccda3c4e-79ec-46bc-81d5-200e361a13e1",
+    "token_mount": false,
+    "uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+  },
+  "old_log": {
+    "at_ms": 1797070912116,
+    "nonce": "928171cb78b1406480d616887c4834af",
+    "path": "/probe",
+    "pod_uid": "95ca88bf-3ed5-4977-82a0-324bf2d9ec1b"
+  },
+  "old_pod": {
+    "image": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "image_id": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "replica_set": "ccda3c4e-79ec-46bc-81d5-200e361a13e1",
+    "token_mount": false,
+    "uid": "95ca88bf-3ed5-4977-82a0-324bf2d9ec1b"
+  },
+  "old_probe": {
+    "at_ms": 1797070912119,
+    "request": {
+      "nonce": "928171cb78b1406480d616887c4834af"
+    },
+    "response": {
+      "at_ms": 1797070912116,
+      "nonce": "928171cb78b1406480d616887c4834af",
+      "path": "/probe",
+      "pod_uid": "95ca88bf-3ed5-4977-82a0-324bf2d9ec1b"
+    }
+  },
+  "opened": {
+    "bank": {
+      "new_intent_allowed": false,
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+      "receipt_received": false,
+      "reconcile_only": true,
+      "request_ref": "gamerequest:d67637eebca084eb2e127cf0d488a75b2fee43d4cd8ca0f0cacf735e994b17e6",
+      "state": "UNKNOWN_DELIVERY",
+      "version": "green.game_pending.v01"
+    },
+    "consent": {
+      "at_ms": 1797070920905,
+      "prompt": {
+        "amount_minor": 2400,
+        "bank": "root:radik:game_bank",
+        "currency": "GAME_EUR",
+        "draft_id": "draft:7f665bb536777a54e5c2204206d72c5fac12d38717571860f4b413f6f2ccad22",
+        "draft_sha256": "fbc6b976374548de0511b7f797d4f533913f3759e68a63bb2f55d8c69eed0a90",
+        "intent_id": "gameintent:1750ff07754941d6aa16ca71cd774145",
+        "item": "margherita",
+        "quantity": 2
+      }
+    },
+    "held": {
+      "at_ms": 1797070924821,
+      "kitchen_receipts": 0,
+      "pending": {
+        "bank_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "bank_state": "POSTED",
+        "new_intent_allowed": false,
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "receipt_received": false,
+        "reconcile_only": true,
+        "state": "KITCHEN_UNKNOWN_DELIVERY"
+      },
+      "pid": 90800,
+      "seq": 26,
+      "status": "UNKNOWN_DELIVERY"
+    },
+    "job": {
+      "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+      "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+    }
+  },
+  "overlap": {
+    "at_ms": 1797070927281,
+    "kitchen_receipts": 0,
+    "pending": {
+      "bank_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+      "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "bank_state": "POSTED",
+      "new_intent_allowed": false,
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+      "receipt_received": false,
+      "reconcile_only": true,
+      "state": "KITCHEN_UNKNOWN_DELIVERY"
+    },
+    "pid": 90800,
+    "seq": 26,
+    "status": "UNKNOWN_DELIVERY"
+  },
+  "owner": {
+    "at_ms": 1797070927427,
+    "closed_ms": 1797070930781,
+    "just_before": {
+      "at_ms": 1797070927426,
+      "kitchen_receipts": 0,
+      "pending": {
+        "bank_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "bank_state": "POSTED",
+        "new_intent_allowed": false,
+        "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+        "receipt_received": false,
+        "reconcile_only": true,
+        "state": "KITCHEN_UNKNOWN_DELIVERY"
+      },
+      "pid": 90800,
+      "seq": 26,
+      "status": "UNKNOWN_DELIVERY"
+    },
+    "owner_command": {
+      "kind": "RECONCILE",
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f"
+    },
+    "second": {
+      "at_ms": 1797070929662,
+      "prompt": {
+        "amount_minor": 3000,
+        "bank": "root:radik:game_bank",
+        "currency": "GAME_EUR",
+        "draft_id": "draft:64a60b95877049eea161e32fb3f163fdcf92fe9e2d0e21d8f6dfff24506716f9",
+        "draft_sha256": "0b92e2e70901ece239a73c22a81cbd1a732d076ef55516fcd4aea8c779032c95",
+        "intent_id": "gameintent:ec0ccf2c4187b1f36b4b923e500c92ca",
+        "item": "margherita",
+        "quantity": 2
+      }
+    }
+  },
+  "probe": {
+    "at_ms": 1797070927280,
+    "request": {
+      "nonce": "b08f2936968a448c834765f256e1fca2"
+    },
+    "response": {
+      "at_ms": 1797070927274,
+      "nonce": "b08f2936968a448c834765f256e1fca2",
+      "path": "/probe",
+      "pod_uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+    }
+  },
+  "restored": {
+    "at_ms": 1797070927211,
+    "available": 1,
+    "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+    "desired": 1,
+    "pods": [
+      "811911c1-15e3-4949-8516-34cb58a65ef7"
+    ],
+    "ready": [
+      "811911c1-15e3-4949-8516-34cb58a65ef7"
+    ]
+  },
+  "still_waiting": {
+    "at_ms": 1797070927425,
+    "kitchen_receipts": 0,
+    "pending": {
+      "bank_receipt_id": "gamereceipt:dc5c76de6cb5a9aeac1f4d439a766d7734606db1ee64033d201c605f13d22487",
+      "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+      "bank_state": "POSTED",
+      "new_intent_allowed": false,
+      "order_id": "gameorder:5f985dd3b93d2caffe5e6f8f4b26bd133673ce1df53ef9424aff3f4b47e4181f",
+      "receipt_received": false,
+      "reconcile_only": true,
+      "state": "KITCHEN_UNKNOWN_DELIVERY"
+    },
+    "pid": 90800,
+    "seq": 26,
+    "status": "UNKNOWN_DELIVERY"
+  },
+  "wrong_command": {
+    "checker": "bridge.admit (copy)",
+    "refusal": "command does not match the durable job",
+    "submitted": {
+      "at_ms": 1797070927306,
+      "command": {
+        "bank_receipt_sha256": "eca2af8c2e106189ed303da4498c95f45c5c4788046797a8730198b97a711d31",
+        "kind": "RECONCILE",
+        "order_id": "gameorder:b3dbfc8127360be06089afd950ba13da6ca65bc1a861e9b4d91a0796bbf566e8",
+        "run_id": "gameshift:9eadfe179793463ba5293cac05544bc8"
+      },
+      "job_sha256": "1d7a78545df38924d5b1af4fb8f956302ffbe8edd56c63bf9e97725f75f4ef59",
+      "nonce": "e995d90ffc9e4085b8d4cc23e036eaee",
+      "path": "/job",
+      "pod_uid": "811911c1-15e3-4949-8516-34cb58a65ef7"
+    }
+  },
+  "zero": {
+    "at_ms": 1797070916974,
+    "available": 0,
+    "deployment_uid": "ffd92c2a-b157-44d3-bc13-5d7d2cb4c3a7",
+    "desired": 0,
+    "pods": [],
+    "ready": []
+  }
+}

@@ -1,0 +1,158 @@
+# Source: kars/templates/controller-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kars-controller
+  namespace: kars-system
+  labels:
+    app.kubernetes.io/name: kars
+    app.kubernetes.io/component: controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kars
+      app.kubernetes.io/component: controller
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kars
+        app.kubernetes.io/component: controller
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: kars-controller
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: controller
+          image: ghcr.io/azure/kars-controller@sha256:0d7dc33c033e72001249cb0ba0775b75c92fc80385255bde9c2cbdf38849e00f
+          imagePullPolicy: Never
+          env:
+            - name: RUST_LOG
+              value: "info,kars_controller=debug"
+            # Downward API — used by leader-election + S12.d
+            # SignerPolicy watcher to scope to the controller's own
+            # namespace without cluster-wide watch RBAC.
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: AZURE_WI_CLIENT_ID
+              value: ""
+            # Slice 5e: TTL ceiling for EgressApproval CRs. The
+            # reconciler clamps `spec.ttl` to `min(this, 604800s)` (1
+            # week hard ceiling). Operators can lower this further to
+            # match their policy posture.
+            - name: EGRESS_APPROVAL_MAX_TTL_SECONDS
+              value: "86400"
+            - name: INFERENCE_ROUTER_IMAGE
+              value: "karsacr.azurecr.io/kars-inference-router:latest"
+            - name: SANDBOX_IMAGE
+              value: "karsacr.azurecr.io/openclaw-sandbox:latest"
+            # Multi-runtime adapter image overrides (consumed by
+            # controller/src/reconciler/runtime.rs::*_default_image()).
+            # Empty string keeps the controller's compiled-in default.
+            - name: OPENAI_AGENTS_RUNTIME_IMAGE
+              value: ""
+            - name: MAF_RUNTIME_IMAGE
+              value: ""
+            - name: ANTHROPIC_RUNTIME_IMAGE
+              value: ""
+            - name: LANGGRAPH_RUNTIME_IMAGE
+              value: ""
+            - name: LANGGRAPH_TS_RUNTIME_IMAGE
+              value: ""
+            - name: PYDANTIC_AI_RUNTIME_IMAGE
+              value: ""
+            - name: HERMES_RUNTIME_IMAGE
+              value: ""
+            - name: AZURE_OPENAI_ENDPOINT
+              value: ""
+            - name: FOUNDRY_ENDPOINT
+              value: ""
+            - name: FOUNDRY_PROJECT_ENDPOINT
+              value: ""
+            - name: FOUNDRY_DEPLOYMENTS
+              value: ""
+            - name: IMDS_CLIENT_ID
+              value: ""
+            - name: CONTENT_SAFETY_ENDPOINT
+              value: ""
+            # Mesh federation
+            - name: MESH_PEER_ENABLED
+              value: "false"
+            # Entra Agent ID kill switch — see values.yaml `azure.entraAuth`.
+            # Controller passes this through to every sandbox as
+            # AGT_SKIP_ENTRA so doomed token-exchange retries don't
+            # delay sub-agent startup on clusters without the Entra app
+            # registration provisioned.
+            - name: KARS_DISABLE_ENTRA_AUTH
+              value: "1"
+            # Mesh transport — passed through to every sandbox as
+            # KARS_MESH_PROVIDER. Only "agt" (upstream
+            # @microsoft/agent-governance-sdk + Microsoft AGT relay/registry,
+            # deploy/agentmesh-agt.yaml) is supported since Phase 5.2. The
+            # vendored fork was removed.
+            - name: KARS_MESH_PROVIDER
+              value: "agt"
+            # Strict-mode tool definitions: when enabled, sandbox openclaw
+            # containers receive KARS_STRICT_TOOLS=1, which causes the
+            # task-loop to emit OpenAI strict-mode tool schemas
+            # (`strict: true` + `additionalProperties: false` + all params
+            # required). Eliminates the multi-KB string-escape corruption
+            # failure class on tool-call arguments. The runtime additionally
+            # gates this on a GPT-family model (gpt-4o/4.1/5, o1/o3/o4) and
+            # non-slim provider, so Anthropic / Claude / Gemini deployments
+            # via Foundry's OpenAI-compat shim are auto-excluded. Default
+            # OFF for backward compatibility.
+          ports:
+            - name: metrics
+              containerPort: 9091
+              protocol: TCP
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            # Writable /tmp for sigstore-rs TUF trust-root unpacking
+            # (tough crate creates a tempdir for the repository datastore
+            # during `SigstoreTrustRoot::new`; rootfs is read-only).
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          livenessProbe:
+            # /healthz served by controller/src/metrics_server.rs on
+            # the metrics port. distroless images have no shell, so we
+            # can't use `exec [sh -c ...]` probes here.
+            httpGet:
+              path: /healthz
+              port: metrics
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            initialDelaySeconds: 3
+            periodSeconds: 10
+      volumes:
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi

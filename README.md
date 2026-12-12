@@ -13,3 +13,7 @@ Two mock orders produced opposite gate decisions. Removing the gate span left id
 ## Order Recovery · The service is back. What happened to my order?
 
 The bank and kitchen both commit, lose their replies and restart with new keys. Can the customer recover the original receipts? [Try swapping two same-price orders, inspect the signed evidence or run a fresh pair on a Mac](experiments/order-recovery/README.md).
+
+## Order Recovery II · A replacement Pod answered. Did the customer have a ticket?
+
+[Run the Radiolaria Green and Azure KARS experiment](experiments/order-recovery-kars/README.md). Follow one order across a failed reply and a Kubernetes recovery. Verify the saved evidence offline, then exchange two genuine replies for the very same order and check which request each one answers.

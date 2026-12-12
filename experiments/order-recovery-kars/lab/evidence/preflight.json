@@ -1,0 +1,425 @@
+{
+  "canary": {
+    "action": {
+      "api_metadata": [
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:39.878988Z",
+          "auditID": "bb7a64a2-88ee-4c9f-846f-c60145aea8c9",
+          "code": 201,
+          "ref": {
+            "apiGroup": "apps",
+            "apiVersion": "v1",
+            "name": "handler",
+            "namespace": "canary",
+            "resource": "deployments"
+          },
+          "user": "kubernetes-admin",
+          "verb": "create"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:42.088722Z",
+          "auditID": "c559cfc7-0511-4a6d-821a-278eb56461cb",
+          "code": 200,
+          "ref": {
+            "apiGroup": "apps",
+            "apiVersion": "v1",
+            "name": "handler",
+            "namespace": "canary",
+            "resource": "deployments",
+            "resourceVersion": "600",
+            "subresource": "scale",
+            "uid": "9c78402e-faf1-4992-80f9-daf7694ee841"
+          },
+          "user": "kubernetes-admin",
+          "verb": "update"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.054568Z",
+          "auditID": "8b0378f2-3397-49e8-89e3-267c40acbec4",
+          "code": 201,
+          "ref": {
+            "apiVersion": "v1",
+            "name": "hold",
+            "namespace": "canary",
+            "resource": "resourcequotas"
+          },
+          "user": "kubernetes-admin",
+          "verb": "create"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.131800Z",
+          "auditID": "fa67cdeb-c9b4-408b-9032-1a5049e1545f",
+          "code": 200,
+          "ref": {
+            "apiGroup": "apps",
+            "apiVersion": "v1",
+            "name": "handler",
+            "namespace": "canary",
+            "resource": "deployments",
+            "resourceVersion": "627",
+            "subresource": "scale",
+            "uid": "9c78402e-faf1-4992-80f9-daf7694ee841"
+          },
+          "user": "kubernetes-admin",
+          "verb": "update"
+        },
+        {
+          "actingAs": "system:serviceaccount:kars-sre:proposer",
+          "at": "2026-12-12T10:21:47.379270Z",
+          "auditID": "fd8690f8-2ee6-4bf3-89df-7a96c862ba76",
+          "code": 201,
+          "ref": {
+            "apiGroup": "kars.azure.com",
+            "apiVersion": "v1alpha1",
+            "name": "sre-action-canary",
+            "namespace": "kars-sre",
+            "resource": "karssreactions"
+          },
+          "user": "kubernetes-admin",
+          "verb": "create"
+        },
+        {
+          "actingAs": "system:serviceaccount:kars-sre:operator",
+          "at": "2026-12-12T10:21:47.617527Z",
+          "auditID": "38947a6a-a539-4d62-98a1-74edf7680575",
+          "code": 200,
+          "ref": {
+            "apiGroup": "kars.azure.com",
+            "apiVersion": "v1alpha1",
+            "name": "sre-action-canary",
+            "namespace": "kars-sre",
+            "resource": "karssreactions"
+          },
+          "user": "kubernetes-admin",
+          "verb": "patch"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.622158Z",
+          "auditID": "90409174-6a15-4be1-83ea-4b42dfb2e5ac",
+          "code": 201,
+          "ref": {
+            "apiGroup": "rbac.authorization.k8s.io",
+            "apiVersion": "v1",
+            "name": "kars-sre-write-8c0351d9",
+            "resource": "clusterrolebindings"
+          },
+          "user": "system:serviceaccount:kars-system:kars-controller",
+          "verb": "patch"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.624381Z",
+          "auditID": "ba48cc44-0fcd-44a8-8c56-b0e1c386b922",
+          "code": 200,
+          "ref": {
+            "apiVersion": "v1",
+            "name": "hold",
+            "namespace": "canary",
+            "resource": "resourcequotas"
+          },
+          "user": "system:serviceaccount:kars-system:kars-controller",
+          "verb": "delete"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.625531Z",
+          "auditID": "38394923-a06b-4c8e-a263-353ea2cfea50",
+          "code": 200,
+          "ref": {
+            "apiGroup": "rbac.authorization.k8s.io",
+            "apiVersion": "v1",
+            "name": "kars-sre-write-8c0351d9",
+            "resource": "clusterrolebindings"
+          },
+          "user": "system:serviceaccount:kars-system:kars-controller",
+          "verb": "delete"
+        },
+        {
+          "actingAs": null,
+          "at": "2026-12-12T10:21:47.628443Z",
+          "auditID": "c0cbec1f-9e28-449c-8ed1-cb9a03b245ed",
+          "code": 200,
+          "ref": {
+            "apiGroup": "kars.azure.com",
+            "apiVersion": "v1alpha1",
+            "name": "sre-action-canary",
+            "namespace": "kars-sre",
+            "resource": "karssreactions",
+            "subresource": "status"
+          },
+          "user": "system:serviceaccount:kars-system:kars-controller",
+          "verb": "patch"
+        }
+      ],
+      "before_approval": {
+        "at_ms": 1797070907554,
+        "available": 0,
+        "deployment_uid": "9c78402e-faf1-4992-80f9-daf7694ee841",
+        "desired": 1,
+        "pods": [],
+        "ready": []
+      },
+      "logs": [
+        {
+          "fields": {
+            "action": "sre-action-canary",
+            "action_id": "sre-action-8c0351d9",
+            "message": "Reconciling KarsSREAction",
+            "namespace": "kars-sre"
+          },
+          "timestamp": "2026-12-12T10:21:47.381749Z"
+        },
+        {
+          "fields": {
+            "action": "sre-action-canary",
+            "action_id": "sre-action-8c0351d9",
+            "message": "Reconciling KarsSREAction",
+            "namespace": "kars-sre"
+          },
+          "timestamp": "2026-12-12T10:21:47.618943Z"
+        },
+        {
+          "fields": {
+            "crb": "kars-sre-write-8c0351d9",
+            "message": "Created one-shot CRB for SRE action",
+            "role": "kars-sre-writer-quotas"
+          },
+          "timestamp": "2026-12-12T10:21:47.622403Z"
+        },
+        {
+          "fields": {
+            "message": "DeleteResourceQuota executed",
+            "name": "hold",
+            "ns": "canary"
+          },
+          "timestamp": "2026-12-12T10:21:47.624505Z"
+        },
+        {
+          "fields": {
+            "action": "sre-action-canary",
+            "message": "Action executed; entering Recovery watch"
+          },
+          "timestamp": "2026-12-12T10:21:47.628690Z"
+        },
+        {
+          "fields": {
+            "action": "sre-action-canary",
+            "action_id": "sre-action-8c0351d9",
+            "message": "Reconciling KarsSREAction",
+            "namespace": "kars-sre"
+          },
+          "timestamp": "2026-12-12T10:21:47.630084Z"
+        },
+        {
+          "fields": {
+            "available": 0,
+            "deployment": "handler",
+            "desired": 1,
+            "message": "Recovery observer: workload not yet available",
+            "ns": "canary"
+          },
+          "timestamp": "2026-12-12T10:21:47.631458Z"
+        }
+      ],
+      "name": "sre-action-canary",
+      "observations": [
+        {
+          "at_ms": 1797070907382,
+          "rv": "644",
+          "spec": {
+            "action": {
+              "params": {
+                "name": "hold",
+                "namespace": "canary"
+              },
+              "type": "DeleteResourceQuota"
+            },
+            "approval": {
+              "state": "Pending"
+            },
+            "diagnosis": "No ready handler endpoint",
+            "rationale": "Restore the training lookup service only",
+            "ttlMinutes": 10
+          },
+          "status": null
+        },
+        {
+          "at_ms": 1797070907619,
+          "rv": "646",
+          "spec": {
+            "action": {
+              "params": {
+                "name": "hold",
+                "namespace": "canary"
+              },
+              "type": "DeleteResourceQuota"
+            },
+            "approval": {
+              "state": "Approved"
+            },
+            "diagnosis": "No ready handler endpoint",
+            "rationale": "Restore the training lookup service only",
+            "ttlMinutes": 10
+          },
+          "status": null
+        },
+        {
+          "at_ms": 1797070907652,
+          "rv": "650",
+          "spec": {
+            "action": {
+              "params": {
+                "name": "hold",
+                "namespace": "canary"
+              },
+              "type": "DeleteResourceQuota"
+            },
+            "approval": {
+              "state": "Approved"
+            },
+            "diagnosis": "No ready handler endpoint",
+            "rationale": "Restore the training lookup service only",
+            "ttlMinutes": 10
+          },
+          "status": {
+            "appliedAt": "2026-12-12T10:21:47.625623591+00:00",
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-12T10:21:47.625636799+00:00",
+                "message": "Awaiting recovery observation",
+                "observedGeneration": 0,
+                "reason": "PendingRecovery",
+                "status": "False",
+                "type": "Available"
+              },
+              {
+                "lastTransitionTime": "2026-12-12T10:21:47.625639549+00:00",
+                "message": "Operator approved the proposal",
+                "observedGeneration": 0,
+                "reason": "Approved",
+                "status": "True",
+                "type": "Approved"
+              },
+              {
+                "lastTransitionTime": "2026-12-12T10:21:47.625650258+00:00",
+                "message": "Typed action executed via short-lived token",
+                "observedGeneration": 0,
+                "reason": "Executed",
+                "status": "True",
+                "type": "Executed"
+              }
+            ],
+            "observedGeneration": 2,
+            "phase": "Applied",
+            "writerCrbName": "kars-sre-write-8c0351d9"
+          }
+        }
+      ],
+      "uid": "8c0351d9-482b-4fe0-a57f-7b31ae92cf06",
+      "waiting": null
+    },
+    "before": {
+      "at_ms": 1797070902021,
+      "available": 1,
+      "deployment_uid": "9c78402e-faf1-4992-80f9-daf7694ee841",
+      "desired": 1,
+      "pods": [
+        "9f159f5d-77f4-45a1-a9b2-e3c65b865006"
+      ],
+      "ready": [
+        "9f159f5d-77f4-45a1-a9b2-e3c65b865006"
+      ]
+    },
+    "down": {
+      "at_ms": 1797070907323,
+      "error": "Error from server (ServiceUnavailable): no endpoints available for service \"handler\"",
+      "request": {
+        "nonce": "7e5520a1a22947ffb6089ee47dee53aa"
+      }
+    },
+    "hold": {
+      "failed_create": "Error creating: pods \"handler-64c85ccd66-mpknr\" is forbidden: exceeded quota: hold, requested: pods=1, used: pods=0, limited: pods=0",
+      "hard": {
+        "pods": "0"
+      },
+      "state": {
+        "at_ms": 1797070907286,
+        "available": 0,
+        "deployment_uid": "9c78402e-faf1-4992-80f9-daf7694ee841",
+        "desired": 1,
+        "pods": [],
+        "ready": []
+      },
+      "uid": "c06827ce-01f1-4252-8598-4263182107ab"
+    },
+    "initial": {
+      "at_ms": 1797070902051,
+      "request": {
+        "nonce": "c1d82a359f544c2097d53f5a6f7c32ff"
+      },
+      "response": {
+        "at_ms": 1797070902049,
+        "nonce": "c1d82a359f544c2097d53f5a6f7c32ff",
+        "path": "/probe",
+        "pod_uid": "9f159f5d-77f4-45a1-a9b2-e3c65b865006"
+      }
+    },
+    "probe": {
+      "at_ms": 1797070909113,
+      "request": {
+        "nonce": "36ebd8693af04e729744234cfe333fa2"
+      },
+      "response": {
+        "at_ms": 1797070909111,
+        "nonce": "36ebd8693af04e729744234cfe333fa2",
+        "path": "/probe",
+        "pod_uid": "10b1a930-c664-4995-b188-dd6b0491b80e"
+      }
+    },
+    "restored": {
+      "at_ms": 1797070909081,
+      "available": 1,
+      "deployment_uid": "9c78402e-faf1-4992-80f9-daf7694ee841",
+      "desired": 1,
+      "pods": [
+        "10b1a930-c664-4995-b188-dd6b0491b80e"
+      ],
+      "ready": [
+        "10b1a930-c664-4995-b188-dd6b0491b80e"
+      ]
+    },
+    "zero": {
+      "at_ms": 1797070907000,
+      "available": 0,
+      "deployment_uid": "9c78402e-faf1-4992-80f9-daf7694ee841",
+      "desired": 0,
+      "pods": [],
+      "ready": []
+    }
+  },
+  "cluster": "orlab-22e2e363efe4",
+  "controller": {
+    "image": "ghcr.io/azure/kars-controller@sha256:0d7dc33c033e72001249cb0ba0775b75c92fc80385255bde9c2cbdf38849e00f",
+    "image_id": "ghcr.io/azure/kars-controller@sha256:0d7dc33c033e72001249cb0ba0775b75c92fc80385255bde9c2cbdf38849e00f",
+    "service_account": "kars-controller",
+    "uid": "ed6d5cb6-1ab5-40aa-8c01-0eb110b30575"
+  },
+  "docker": "29.9.2",
+  "handler": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+  "handler_pod": {
+    "image": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "image_id": "docker.io/library/python@sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+    "service_account": "default",
+    "uid": "10b1a930-c664-4995-b188-dd6b0491b80e"
+  },
+  "kind": "kind v0.31.0 go1.25.5 darwin/arm64",
+  "kubectl": "v1.36.1",
+  "kubernetes": "v1.35.0",
+  "node": "kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f",
+  "platform": "arm64"
+}
