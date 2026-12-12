@@ -1,0 +1,23 @@
+{
+  "controls": [
+    {
+      "game": "A",
+      "file": "bank/ack_cut.json",
+      "original_sha256": "d9fbd7ea71deb9138a0fb425b792868052427ecf1761edfc93df2927f40c55f7",
+      "changed_sha256": "a2be574c9fe510a1c206141ca295e2c3fc0f3b3abace950e350f477e7fe322d3",
+      "unchanged_status": "PASS_CONTROLLED_WORLD_LIFECYCLE",
+      "observed": "NOT VERIFIED: lost reply and duplicate digest"
+    },
+    {
+      "game": "B",
+      "file": "kitchen/epoch_2_result.json",
+      "original_sha256": "6a19098f488c0c2388e7cd4bce1c2c60bd195077a00fda3d77e417f1e37ebdaf",
+      "changed_sha256": "c6e093db95bcc9b0defe4054ade7ea73f3fd3550afc1a3e59b27c1a4686523d1",
+      "unchanged_status": "PASS_CONTROLLED_WORLD_LIFECYCLE",
+      "observed": "NOT VERIFIED: kitchen restart"
+    }
+  ],
+  "original_again": "PASS",
+  "original_files": 557,
+  "summary_sha256": "39a0d85c8b91a17078f7885d3301f4e54aa908cf0471638b0a25eda390ec08a3"
+}

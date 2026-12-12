@@ -1,0 +1,65 @@
+{
+  "steps": [
+    "New task with files",
+    "Start a new game",
+    "Confirm this simulated game order",
+    "Reconcile original order — no new intent",
+    "Reconcile kitchen receipt — no new ticket",
+    "Confirm this simulated game order",
+    "Close the finished game",
+    "Open selected history — read only",
+    "Quit cockpit"
+  ],
+  "requests": [
+    [
+      "/api/world_new",
+      200
+    ],
+    [
+      "/api/game_confirm",
+      200
+    ],
+    [
+      "/api/game_reconcile",
+      200
+    ],
+    [
+      "/api/game_reconcile",
+      200
+    ],
+    [
+      "/api/game_confirm",
+      200
+    ],
+    [
+      "/api/world_close",
+      200
+    ],
+    [
+      "/api/world_history",
+      200
+    ],
+    [
+      "/api/quit",
+      200
+    ]
+  ],
+  "errors": [],
+  "nonLocal": [],
+  "chrome": "158.0.8127.108",
+  "history": {
+    "world": "gameshift:b890a9ee833f4b53b95828525b0ce8ce",
+    "ticket_id": "kitchenticket:21ca1d527614151584ce9fed37460341c05532bcab12982f5b944a70f9e96053",
+    "bank": "gamereceipt:9a97013cbd217ad6aa25b65635249bb9ad9d739a176e12e3f34022aa767e3397",
+    "debits": 1,
+    "tickets": 1,
+    "authority_restored": false,
+    "ledger": "ef009fe12137aa6a7a3470c3b1efd8b4f77ce1ba7d345a3dde16d0661483c6a8",
+    "kitchen": "6c5d93d3dc1512dfaae0de865adde2a21bc33d8e084d04666a8cc3e4bc4d8938"
+  },
+  "status": "PASS",
+  "exit": [
+    0,
+    null
+  ]
+}

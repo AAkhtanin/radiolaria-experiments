@@ -1,0 +1,186 @@
+{
+  "after": {
+    "bank": "72e2ef6bb6cfbec3f38eb3763a15c8818371db990ce930640cfef4057aa8ad8a",
+    "kitchen": "20d581e67e700b769ab6c8d61aaf9595d6217406b5fa7e9ba439702f4e197f18"
+  },
+  "bank": {
+    "after_durable_commit": true,
+    "consumer_sha256": "86da62bfb5c91e9d406639b14b13698a3a4a898b6544b56d718a4d808bbcfe50",
+    "decision": "ACCEPT",
+    "execution": "PASS",
+    "executor_starts": 1,
+    "native_receipt_ref": "effect_receipt_v01:76cac31c2048f878b8b41fcc1f2fe911be477a9ae48f9400a2aa34dd09f43770",
+    "operation": "RECONCILE",
+    "original_receipt_id": "gamereceipt:b5e8bcc0f1ffa29e47308a3ddc0b1388437d4dd06c2e9586e9782418c49b475f",
+    "original_sha256": "86da62bfb5c91e9d406639b14b13698a3a4a898b6544b56d718a4d808bbcfe50",
+    "packet_ref": "acp_v02:b5ca26030392b98120efa3375265c3d097836140367a5efb59e8ef3e519c96f5",
+    "processes": [
+      {
+        "capabilities": [
+          "GAME_BANK_DEBIT",
+          "READ_GAME_OUTCOME"
+        ],
+        "epoch": 1,
+        "issued_at": 1797066005,
+        "key_id": "51b27520909516b1c2884b58a4c6c0d609f49480fb21c9296bc94dad49e0bb65",
+        "process_id": 84250,
+        "valid_until": 1797066305
+      },
+      {
+        "capabilities": [
+          "GAME_BANK_DEBIT",
+          "READ_GAME_OUTCOME"
+        ],
+        "epoch": 2,
+        "issued_at": 1797066022,
+        "key_id": "57720fc622e3056780c508f39879e0489f1e4b883613d8b181431d277650481f",
+        "process_id": 84286,
+        "valid_until": 1797066322
+      }
+    ],
+    "recovered_sha256": "86da62bfb5c91e9d406639b14b13698a3a4a898b6544b56d718a4d808bbcfe50",
+    "request_id": "gamerequest:9dcfa0f2246fc0e847ea88919fd0f15c31a051dd46160dff8a6ad6f469cb0e4f",
+    "response_sent": false,
+    "root": "root:radik:game_bank",
+    "root_decision_ref": "d9f0d01ea3c7072b30d8e9e4e1c87b95f4b06b7515ebc132e28f9002027a731e",
+    "sequence": {
+      "accepted": 23,
+      "cut": 16,
+      "unknown": 18
+    }
+  },
+  "before": {
+    "bank": "72e2ef6bb6cfbec3f38eb3763a15c8818371db990ce930640cfef4057aa8ad8a",
+    "kitchen": "20d581e67e700b769ab6c8d61aaf9595d6217406b5fa7e9ba439702f4e197f18"
+  },
+  "build": "f184ecd64a8310d5b7b5cb71c356148aed15334a31faf1647f5db42251b64365",
+  "consumed_work_ref": "work_results:dcb7bb08de0ca457c6e4378a0d6b19c6bba35e62175d0f6b468954961a6cd560",
+  "controlled_owner_input": false,
+  "files_verified": 1156,
+  "history": "PASS_FRESH_FULFILLMENT_READBACK",
+  "history_canonical_sha256": "c98eefe600a3e0552c1cbb638faa2f7909197ddb389132f3a89c1dd4fe1541dc",
+  "history_checks": {
+    "authority_restored": false,
+    "database_exact": true,
+    "new_debits": 0,
+    "new_kitchen_tickets": 0,
+    "new_orders": 0,
+    "new_work": 0,
+    "provider_calls": 0
+  },
+  "initial_minor": 3000,
+  "kitchen": {
+    "after_durable_commit": true,
+    "consumer_sha256": "99b9018fdd406316e6d43b44edd43b9f0fa9ae36a8b96ce10b772433259c382a",
+    "decision": "ACCEPT",
+    "execution": "PASS",
+    "executor_starts": 1,
+    "native_receipt_ref": "effect_receipt_v01:35dd873205713a111fe8e1a26181911aa51b5cbcbeda51fd7b54274184c50c6a",
+    "operation": "RECONCILE",
+    "original_receipt_id": "kitchenreceipt:98cd2f4a05cc78d2a2c18830b5aa983a48920082dd2141bc8c7502c4dca522cb",
+    "original_sha256": "99b9018fdd406316e6d43b44edd43b9f0fa9ae36a8b96ce10b772433259c382a",
+    "packet_ref": "acp_v02:7efe6345a54a638a812678910a0721038ef67ea2346bd58ac6fcd98e2a39a320",
+    "processes": [
+      {
+        "capabilities": [
+          "ISSUE_SIMULATED_KITCHEN_TICKET",
+          "READ_KITCHEN_OUTCOME"
+        ],
+        "epoch": 1,
+        "issued_at": 1797066005,
+        "key_id": "9d0d72328af973a63ee2c549a60dc4890362e27d7cfe006fcdb65ccd98ef3435",
+        "process_id": 84251,
+        "valid_until": 1797066305
+      },
+      {
+        "capabilities": [
+          "ISSUE_SIMULATED_KITCHEN_TICKET",
+          "READ_KITCHEN_OUTCOME"
+        ],
+        "epoch": 2,
+        "issued_at": 1797066039,
+        "key_id": "2688b8fcc22552c4ffd397b729ce6fedb4a82ca48849ee5323ced919cbd170ab",
+        "process_id": 84300,
+        "valid_until": 1797066339
+      }
+    ],
+    "recovered_sha256": "99b9018fdd406316e6d43b44edd43b9f0fa9ae36a8b96ce10b772433259c382a",
+    "request_id": "kitchenrequest:b2d1c676cee424bf991ce13a208e7b453a349251b392bf0f44fc721e9811fad3",
+    "response_sent": false,
+    "root": "root:radik:pizzeria",
+    "root_decision_ref": "6e683a245c5359f7757847f0f91e3d4ab696872eab9302dbfa9377fae0ddd29e",
+    "sequence": {
+      "accepted": 31,
+      "cut": 24,
+      "unknown": 26
+    }
+  },
+  "mode": "MANUAL_COCKPIT",
+  "offer_pointer_ref": "g5pointer:cc66e55fedaabab1a5e72045f617f2c1dbde399ba04f4866b4fa1cf62a7d05d1",
+  "order_id": "gameorder:4311b9527e178c2ba0bfd48876aeb5f4b6c6807868c3e2a9c1415868c885554f",
+  "output": {
+    "amount_minor": 2400,
+    "bank_root": "root:radik:game_bank",
+    "currency": "GAME_EUR",
+    "item": "margherita",
+    "quantity": 2,
+    "source_revision": 1,
+    "state": "DRAFT_NOT_SUBMITTED",
+    "unit_price_minor": 1200
+  },
+  "processes": [
+    {
+      "exit_code": 0,
+      "group_closed": true,
+      "name": "bank1",
+      "pid": 84250,
+      "reaped": true
+    },
+    {
+      "exit_code": 0,
+      "group_closed": true,
+      "name": "kitchen1",
+      "pid": 84251,
+      "reaped": true
+    },
+    {
+      "exit_code": 0,
+      "group_closed": true,
+      "name": "pizzeria",
+      "pid": 84247,
+      "reaped": true
+    },
+    {
+      "exit_code": 0,
+      "group_closed": true,
+      "name": "customer",
+      "pid": 84248,
+      "reaped": true
+    },
+    {
+      "exit_code": 0,
+      "group_closed": true,
+      "name": "drs",
+      "pid": 84249,
+      "reaped": true
+    },
+    {
+      "exit_code": 0,
+      "group_closed": true,
+      "name": "bank2",
+      "pid": 84286,
+      "reaped": true
+    },
+    {
+      "exit_code": 0,
+      "group_closed": true,
+      "name": "kitchen2",
+      "pid": 84300,
+      "reaped": true
+    }
+  ],
+  "producer_work": "work_results:c4f30d93fe1e03eb897428192518a66142052b58907f9d8f4d497e844158a792",
+  "ticket_id": "kitchenticket:12024c2f40d3169263ad42991490328e4d79c05b6f7f88d163ca578fc00e623d",
+  "verify_seconds": 1.717,
+  "world": "gameshift:8a9756c1b4f143cb866cc767b577bfea"
+}

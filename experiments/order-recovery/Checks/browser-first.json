@@ -1,0 +1,35 @@
+{
+  "screens": [
+    [
+      "Desktop",
+      0
+    ],
+    [
+      "Mobile",
+      0
+    ],
+    [
+      "English",
+      0
+    ],
+    [
+      "Archive",
+      0
+    ],
+    [
+      "Wasm",
+      0
+    ]
+  ],
+  "network": [],
+  "errors": [],
+  "tests": [
+    "A+B matches report, switch, expand, counters",
+    "import, reject changed summary, restore",
+    "archive 11/11, hidden, unrelated, changed signatures",
+    "Wasm 8000, 4>0>1, return, reload"
+  ],
+  "chrome": "158.0.8127.108",
+  "first_render_ms": 228,
+  "status": "PASS"
+}

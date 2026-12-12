@@ -1,0 +1,34 @@
+RADIK   /   ORDER RECOVERY                              Green 21.3-r05
+
+Try the evidence first
+Open Order_Recovery.html locally in a current Chrome or Edge. Choose Swap
+bank receipts. The amount, debit count and ticket count stay the same.
+Restore the original receipts. Select 01 Order & signatures and choose
+Different order. Can an order be wrong when all 11 signatures verify?
+
+Start a fresh game on an Apple silicon Mac
+Unpack the whole kit into a writable folder. The full offline ZIP includes
+Kit/r05.tar.gz. For the GitHub source edition, run Prepare.command once
+to download and verify the same archive. Read README.md for the exact pin.
+Use Google Chrome for the interactive game.
+
+Double-click Start.command. Press Enter for two automatic games. Open
+Run-…/Order Recovery.html afterwards to revisit the new results.
+To play manually, choose 2 and press Enter instead. Follow these steps.
+
+1. Select New task with files, then Start a new game. No files are needed.
+2. Confirm this simulated game order for 24.00 GAME_EUR.
+3. Select Reconcile original order — no new intent.
+4. Select Reconcile kitchen receipt — no new ticket.
+5. Confirm the test order for 30.00 GAME_EUR. With 6.00 left, it should
+   be refused. Wait for Complete.
+6. Select Close the finished game, then Open selected history — read only.
+   Wait for Recorded history verified and select Quit cockpit.
+7. Read Manual.html. The r05 history caption for the bank payment receipt
+   shows the kitchen receipt ID. Manual.html distinguishes the two.
+
+Confirm each ready order within one minute. The roles have five minutes.
+If you lose the tab, press Enter in the same terminal to reopen the game.
+Use Stop game safely and Quit cockpit to end early. A partial run cannot
+confirm completion. Keep Run-… folders private. Each uses about 160 MB.
+If macOS blocks a launch, leave its protections enabled.

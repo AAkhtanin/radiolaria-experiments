@@ -9,3 +9,7 @@ Two licence offers have the same price but different terms. In a mock €100 pay
 ## P4 · Can a reader tell whether the gate stopped a changed destination?
 
 Two mock orders produced opposite gate decisions. Removing the gate span left identical OTLP/JSON exports. [Read the P4 experiment and check the nine saved traces](experiments/p4-approval-binding/README.md) with the Python standard library.
+
+## Order Recovery · The service is back. What happened to my order?
+
+The bank and kitchen both commit, lose their replies and restart with new keys. Can the customer recover the original receipts? [Try swapping two same-price orders, inspect the signed evidence or run a fresh pair on a Mac](experiments/order-recovery/README.md).

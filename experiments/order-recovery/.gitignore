@@ -1,0 +1,9 @@
+/Kit/r05.tar.gz
+/Kit/r05-download.*
+/Run-*/
+/.venv/
+/__pycache__/
+/Kit/__pycache__/
+/Checks/__pycache__/
+/Radik Online Pizzeria/
+.DS_Store

@@ -1,0 +1,33 @@
+{
+  "automatic": {
+    "mode": "automatic",
+    "elapsed": 30.4999,
+    "from_choice": 30.1022,
+    "code": 0
+  },
+  "manual": {
+    "mode": "manual",
+    "elapsed": 118.7685,
+    "from_choice": 118.4833,
+    "code": 0
+  },
+  "clock": "seconds, launcher entry to exit incl. open submission, excluding ZIP unpack and Chrome paint; manual includes interaction",
+  "manual_visitor": "assistant-operated Google Chrome on one Mac, no unaided human trial",
+  "approval": "simulated only",
+  "unmodified_kit": {
+    "Start.command": "3dd09986c524e88a3f39b4d6c5b9969ec49e46a10802f35754c51491c5ba5bc7",
+    "PINS": "223293162b98e30a89ab0e8e1e6afe511531cae3e9a0f737546fa1aa471bc6aa",
+    "recovery.py": "3d3a16f64429aa83f0b62deea3a2959a3e1c6aa88cc2c69086c72ed069d8aafb",
+    "run_local_pair.sh": "c82f59c08ef6a6c8ebce98d8fa0f07aaa78dd8c3ab7f73ea404eec3a7f510a36",
+    "check_green_pair.py": "3834d900e74e8b665eb5648dc3791506634432082153fcd6b44c5d9fcb715c4c",
+    "manual.py": "a5f36f20322a0009feef1f2544c731911c58e23a04a9f494ba0ab662fef256da",
+    "Field.html": "4db8eb9e954e28778f0387673c829e585300d9a92826d9189c2c9cdb3acdca23",
+    "r05.tar.gz": "e0951e3b126fc5f8517dcf99bab7cefa35b46f415eab3aa564fdb1dd592055ca"
+  },
+  "history_caption_issue": {
+    "source": "support/browser/cockpit.js:346",
+    "label": "bank payment receipt",
+    "observed": "kitchenreceipt:98cd2f4a05cc78d2a2c18830b5aa983a48920082dd2141bc8c7502c4dca522cb",
+    "actual_payment": "gamereceipt:b5e8bcc0f1ffa29e47308a3ddc0b1388437d4dd06c2e9586e9782418c49b475f"
+  }
+}
